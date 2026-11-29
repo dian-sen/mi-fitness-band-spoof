@@ -1,32 +1,28 @@
 # 发布状态
 
-记录日期：2026-11-29。GitHub发行与LSPosed审核分别记录；提交申请不等于已上架。
+记录日期：2026-11-29。当前版本为 `0.7.6-owner-package` / versionCode `22`，当前及后续版本统一使用包名 `io.github.dian_sen.bandspoof`。
 
-| 项目 | 实际状态 |
+| 项目 | 已核验状态 |
 | --- | --- |
-| [源码仓库](https://github.com/dian-sen/mi-fitness-band-spoof) | 已创建并同步完整Android实现、资源、Wrapper、测试、使用/适配/构建文档 |
-| [0.7.5发行页](https://github.com/dian-sen/mi-fitness-band-spoof/releases/tag/21-0.7.5-dialcatalog) | 已公开，非草稿；5个附件均已匿名下载核验长度与SHA-256 |
-| [LSPosed首次申请 #2844](https://github.com/Xposed-Modules-Repo/submission/issues/2844) | 被自动命名空间检查关闭并锁定 |
-| [LSPosed人工申诉 #2845](https://github.com/Xposed-Modules-Repo/submission/issues/2845) | 已提交并读回确认，等待官方人工审核；尚未获批或目录收录 |
+| [完整源码](https://github.com/dian-sen/mi-fitness-band-spoof/tree/29e579670a50a0b20c72b45e90d443c6d74bf389) | 196 份发行源码、资源、Wrapper、测试和文档已发布；原有远端发布状态文档保留 |
+| [项目 0.7.6 Release](https://github.com/dian-sen/mi-fitness-band-spoof/releases/tag/22-0.7.6-owner-package) | 非草稿、非预发行；11 个附件均已匿名下载核验字节数与 SHA-256 |
+| [新自动申请 #2853](https://github.com/Xposed-Modules-Repo/submission/issues/2853) | 由 dian-sen 提交，XposedBot 已批准并关闭 |
+| [LSPosed 专用仓库](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof) | 维护邀请已接受，README.md 与 SUMMARY 已发布；仅包含发行说明，不复制完整源码 |
+| [LSPosed 0.7.6 Release](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof/releases/tag/22-0.7.6-owner-package) | APK 与 SHA256SUMS.txt 已公开，两份附件均已匿名下载核验；APK 与项目发行逐字节一致 |
+| 仓库展示名称 Description | 尚为空。官方审批说明要求通过 GitHub 网页填写；当前 Edge 中 GitHub 显示未登录，需维护者登录后完成 |
+| [官方模块目录](https://modules.lsposed.org/module/io.github.dian_sen.bandspoof/) | 本次核验返回 404 / Not Found；尚未完成目录收录 |
 
-## 发行资源
+自动批准、接受邀请、仓库发行和网站目录收录分别记录。Description 补齐后仍需复查目录；官方说明允许处理时间，不把 Release 已公开写成目录已上架。
 
-- 版本：`0.7.5-dialcatalog` / versionCode `21`。
-- 包名：`io.github.mifitness.bandspoof`，保留原升级签名。
-- tag：`21-0.7.5-dialcatalog`；发行源码提交：`470a2029b0518ca92f2aa95011312236078a7d3a`。
-- 附件：已验证的原APK、完整公共源码ZIP、发行说明、发行清单、[SHA256SUMS.txt](https://github.com/dian-sen/mi-fitness-band-spoof/releases/download/21-0.7.5-dialcatalog/SHA256SUMS.txt)。
-- APK SHA-256：`8b97e9b80605c9449d7c22d6c1db5aa57219a26f4d775c6f239b8a537308e289`。
+## 发行与迁移
 
-main分支后续的CI配置及发布状态文档提交不改变既有tag、发行APK或源码ZIP；发行清单标明的源码快照保持可核对。
+- 发行 tag：`22-0.7.6-owner-package`；对应源码提交：`29e579670a50a0b20c72b45e90d443c6d74bf389`。main 后续的发布状态文档更新不改动该 tag、APK 或源码 ZIP。
+- APK SHA-256：`4bf29ed4f92356d7433ad38f8afe04c9e45b2c6c054ff5d53437fd886a83f9d8`；源码 ZIP SHA-256：`305c641ce71916ffe6036905afe962ee6b100fc70b4246b7d809d2f465b65fa4`。
+- 本地构建通过 30 组 / 223 项 JVM 测试；新包尚未完成 Android 真机安装验证。详见[发行验证](../VERIFICATION-0.7.6.md)和[验证说明](VALIDATION.md)。
+- 新包与旧包是独立安装，旧设置不自动迁移。先记录机型组合、停用旧模块，再启用新模块并确认 API102 远端保存，最后重启小米运动健康；不清除小米运动健康数据。详见[迁移指南](OWNER-PACKAGE-MIGRATION.md)。
 
-## 审核说明
+## 历史记录
 
-维护账户为`dian-sen`，现有包名使用`mifitness`命名空间。申诉已明确不声称拥有该GitHub命名空间，请求管理员决定是否允许保留现有包名及升级连续性。不为通过自动校验擅自改包名，也不把申请、申诉或GitHub Release称为LSPosed已上架。
-
-在官方审核完成前，可使用上述GitHub Release。框架、作用域、保存资源及停用恢复方法见[操作指南](USAGE.md)。
-
-## 验证与CI
-
-公开整理后的源码已在本地通过30组/222项JVM测试及51场景/473检查的资产回归；7份派生输出与原发行版本一致。测试用户确认与独立离线验证的范围见[验证说明](VALIDATION.md)。
-
-[GitHub Actions运行记录](https://github.com/dian-sen/mi-fitness-band-spoof/actions)单独展示托管构建结果，不能用本地测试结果冒充托管CI通过。CI debug APK采用CI临时签名，不替换本次沿用原证书的升级APK。
+- [0.7.5 Release](https://github.com/dian-sen/mi-fitness-band-spoof/releases/tag/21-0.7.5-dialcatalog) 保持原样，使用旧包名 `io.github.mifitness.bandspoof`；其旧版测试数字和源码快照属于该版本。
+- [旧申请 #2844](https://github.com/Xposed-Modules-Repo/submission/issues/2844) 曾被命名空间检查关闭；[旧人工申诉 #2845](https://github.com/Xposed-Modules-Repo/submission/issues/2845) 未修改。当前发布改走符合账户命名空间的新包自动申请，已不以旧申诉作为发布前提。
+- 包名变更由维护者明确授权。后续版本保留 `io.github.dian_sen.bandspoof`，并同步 Modern 模块入口、配置身份和工具路径。

@@ -2,7 +2,7 @@
 
 Current package: io.github.dian_sen.bandspoof, version 0.7.6-owner-package, versionCode 22. The application ID was changed from io.github.mifitness.bandspoof to meet the LSPosed automatic namespace rule. All future versions must retain io.github.dian_sen.bandspoof as the applicationId/namespace and keep the matching Modern module entry and configuration identity; the old package is historical only. The old project release 21-0.7.5-dialcatalog is immutable and remains available. The package rename creates a separate installation; see [migration instructions](OWNER-PACKAGE-MIGRATION.md).
 
-The user authorized this order: publish complete source/docs to the project GitHub repository, publish matching release assets, then create a fresh LSPosed automatic submission. Record only observed remote results as complete. The new source/release and LSPosed issue are not yet published at this stage.
+The user authorized this order: publish complete source/docs to the project GitHub repository, publish matching release assets, then create a fresh LSPosed automatic submission. Record only observed remote results as complete. The 0.7.6 project source and release are now public and verified. The fresh LSPosed submission #2853 was approved, the invitation was accepted, and the LSPosed README/SUMMARY and APK release were published. The repository Description is still empty because the browser is signed out, and the module directory currently returns 404. See [the verified publication status](PUBLICATION_STATUS.md) for the individual steps; directory listing remains pending.
 
 ## Project repository and release
 
