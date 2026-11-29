@@ -1,4 +1,4 @@
-package io.github.mifitness.bandspoof;
+package io.github.dian_sen.bandspoof;
 import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

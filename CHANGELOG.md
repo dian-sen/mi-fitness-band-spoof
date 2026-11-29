@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.7.6-owner-package /22
+
+- 为满足 LSPosed 自动命名空间要求，将模块 applicationId/namespace 迁移为 io.github.dian_sen.bandspoof。
+- 沿用 0.7.5 已成功的表盘目录、3.59.x/3.61.0 机型同步、试用/下载路径与 18 项保护，不改业务 Hook。
+- 新包与旧包是独立安装，设置不自动迁移；旧 0.7.5 Release 保持不变。
+
 ## 0.7.5-dialcatalog /21 — 2026-11-28
 
 - 修复3.61.0外部预览与内部市场目录分流，新增V361-only20路由/23调用点、7个缓存隔离。

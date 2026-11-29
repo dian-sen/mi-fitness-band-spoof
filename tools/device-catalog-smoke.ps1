@@ -10,7 +10,7 @@ param(
     [ValidateSet('Any','Required','Forbidden')][string]$ExpectedRewrite = 'Any'
 )
 $ErrorActionPreference = 'Stop'
-$modulePackage = 'io.github.mifitness.bandspoof'
+$modulePackage = 'io.github.dian_sen.bandspoof'
 $targetPackage = 'com.mi.health'
 $null = New-Item -ItemType Directory -Force -Path $EvidenceDirectory
 $evidence = (Resolve-Path -LiteralPath $EvidenceDirectory).Path

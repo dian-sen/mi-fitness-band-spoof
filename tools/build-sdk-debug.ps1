@@ -8,7 +8,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if (Test-Path (Join-Path $PSScriptRoot '..\app\src\main\kotlin\io\github\mifitness\bandspoof\SettingsActivity.kt')) {
+if (Test-Path (Join-Path $PSScriptRoot '..\app\src\main\kotlin\io\github\dian_sen\bandspoof\SettingsActivity.kt')) {
     throw 'The COUI settings require Gradle. Build with .\gradlew.bat :app:assembleDebug. This SDK-only script is for the Java-only 0.6.0 snapshot.'
 }
 if (-not $OutputDirectory) { $OutputDirectory = Join-Path $PSScriptRoot '..\build\sdk-debug' }
@@ -39,7 +39,7 @@ $dex = Join-Path $work 'dex'
 $null = New-Item -ItemType Directory -Force -Path $classes,$dex
 $manifest = New-Object System.Xml.XmlDocument
 $manifest.Load((Join-Path $main 'AndroidManifest.xml'))
-$manifest.DocumentElement.SetAttribute('package', 'io.github.mifitness.bandspoof')
+$manifest.DocumentElement.SetAttribute('package', 'io.github.dian_sen.bandspoof')
 $manifestPath = Join-Path $work 'AndroidManifest.xml'
 $manifest.Save($manifestPath)
 

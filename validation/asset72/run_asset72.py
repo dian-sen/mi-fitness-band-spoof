@@ -15,8 +15,8 @@ import time
 
 BASE = Path(__file__).resolve().parent
 WORKSPACE = next((parent for parent in BASE.parents if (parent / "downloads/download-only-js").is_dir()), BASE)
-PACKAGED_PRODUCTION = BASE.parent.parent / "app/src/main/java/io/github/mifitness/bandspoof"
-WORKSPACE_PRODUCTION = BASE.parents[1] / "app/src/main/java/io/github/mifitness/bandspoof"
+PACKAGED_PRODUCTION = BASE.parent.parent / "app/src/main/java/io/github/dian_sen/bandspoof"
+WORKSPACE_PRODUCTION = BASE.parents[1] / "app/src/main/java/io/github/dian_sen/bandspoof"
 PRODUCTION = PACKAGED_PRODUCTION if (PACKAGED_PRODUCTION / "AssetBundleHooks.java").is_file() else WORKSPACE_PRODUCTION
 FIXTURES = WORKSPACE / "downloads/download-only-js"
 EXE = ".exe" if os.name == "nt" else ""
@@ -101,7 +101,7 @@ def main() -> int:
         if compiled.returncode:
             print(compiled.stdout[-8000:]); return compiled.returncode
 
-    execute = run([str(JAVA), "-cp", str(classes), "io.github.mifitness.bandspoof.Asset72Validation",
+    execute = run([str(JAVA), "-cp", str(classes), "io.github.dian_sen.bandspoof.Asset72Validation",
                    str(common), str(dial), str(work), str(variants)], BASE)
     (BASE / "java.stdout.jsonl").write_text(execute.stdout, encoding="utf-8")
     if execute.returncode:

@@ -32,6 +32,6 @@ python validation/asset72/run_asset72.py <builtin361000-common> <builtin361000-d
 
 ## 发行签名
 
-公开发行复用用户成功的原0.7.5 APK：SHA-256为8b97e9b80605c9449d7c22d6c1db5aa57219a26f4d775c6f239b8a537308e289；证书SHA-256为13abedd0f80aaf3ab5b1db09319c754cd4c9ed6cd429c762540a919559175c9f。v2/v3及16KiB对齐已核对。
+0.7.5旧包的已验证APK保留在历史发行页；0.7.6使用新applicationId io.github.dian_sen.bandspoof，不能覆盖安装到旧包。0.7.6发行APK继续使用同一发行证书；发布前在对应release验证APK SHA-256、签名v2/v3和16KiB对齐。
 
 私钥不随源码。自行/CI debug构建通常使用不同证书，不能覆盖发行APK，也不宣称二进制逐字节可复现。CI只构建测试，不自动签发既有证书的发行资源。

@@ -1,16 +1,14 @@
-# 0.7.5-dialcatalog
+# 0.7.6-owner-package
 
-versionCode：21；建议tag：21-0.7.5-dialcatalog。
+versionCode: 22. Suggested tag: 22-0.7.6-owner-package.
 
-- 修复小米运动健康3.61.0外部预览已切换、内部市场仍显示真实机型目录的问题：仅V361启用DIAL明文目录20路由/23调用点与7个缓存隔离。
-- 保留3.59.1/3.59.2的目录、试用、下载和全部18项保护；不全局改变真实设备身份，不改变原账户资格、授权、签名或服务端结果。
-- 2026-11-28用户确认3.61.0适配成功，背景为手环9Pro伪装手环10；旧版成功反馈保留。该反馈不代表全部机型/区域/框架，也不是本次整理新增的独立实机矩阵。
-- 公共整理补齐操作指南、精确版本表、架构、适配计划、构建、验证、资料来源与第三方声明；生产源码与原已成功APK不变。
+- Changes applicationId/namespace from io.github.mifitness.bandspoof to io.github.dian_sen.bandspoof to satisfy the LSPosed automatic namespace rule.
+- Carries forward the user-confirmed watch-face model, trial/download and installation-protection behavior from 0.7.5; this release changes package identity, not hook behavior.
+- The new package is a separate installation with separate local and API 102 remote preferences. Settings are not migrated automatically.
+- The old 21-0.7.5-dialcatalog release and APK remain unchanged.
 
-支持com.mi.health精确版本：3.59.1/359001、3.59.2/359002、3.61.0/361000。要求Modern libxposed API102和官方远程配置；可靠文件保留路径要求Android8.1/API27或更新。Legacy-only API93不支持。
+Supported Mi Fitness versions remain 3.59.1/359001, 3.59.2/359002 and 3.61.0/361000. Requirements remain Modern libxposed API 102 and remote preferences.
 
-覆盖安装同证书APK → 框架启用com.mi.health作用域 → 模块选择真实来源和商店目标 → 保存确认成功 → 强制停止并重开小米运动健康。无需降级或清数据。设备名继续显示真实机型正常；来源=目标是仅下载。跨机型资源成功下载不代表可安装到真实设备。
+Before installing, read docs/OWNER-PACKAGE-MIGRATION.md. Do not enable the old and new package against the target process at the same time. Do not clear Mi Fitness data or downgrade it.
 
-本版继续使用原debug命名APK，升级证书不变。APK SHA-256：8b97e9b80605c9449d7c22d6c1db5aa57219a26f4d775c6f239b8a537308e289。
-
-构建时通过30组/222项JVM测试、198项Java全文管线检查与894场景/19357项目录检查；离线与用户反馈分开记录。源码ZIP使用公共整理版本，hash见随附SHA256SUMS.txt。自行/CI debug构建通常不能覆盖发行证书。
+Publication status must reflect verified remote state. The new project release and LSPosed automatic submission are separate steps; submitting an issue does not itself prove directory listing.

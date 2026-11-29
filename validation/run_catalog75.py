@@ -42,7 +42,7 @@ def run(argv):
         raise SystemExit(q.returncode)
 exe = ".exe" if os.name == "nt" else ""
 run([a.java_home / "bin" / ("javac"+exe), "-encoding", "UTF-8", "-d", classes, *compiled_production, BASE / "catalog75" / "CatalogFixture75.java", *sorted((BASE / "catalog75" / "stubs").rglob("*.java"))])
-run([a.java_home / "bin" / ("java"+exe), "-cp", classes, "io.github.mifitness.bandspoof.CatalogFixture75", OUT, *inputs])
+run([a.java_home / "bin" / ("java"+exe), "-cp", classes, "io.github.dian_sen.bandspoof.CatalogFixture75", OUT, *inputs])
 report["java"] = json.loads((OUT / "java-results.json").read_text(encoding="utf-8"))
 if not a.java_only:
     for f in sorted(OUT.glob("*-after.js")): run([a.node, "--check", f])

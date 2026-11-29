@@ -4,17 +4,17 @@ plugins {
 }
 
 android {
-    namespace = "io.github.mifitness.bandspoof"
+    namespace = "io.github.dian_sen.bandspoof"
     // COUI 2.1.0 AAR metadata requires API 37. This is independent of the runtime SDK floor.
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "io.github.mifitness.bandspoof"
+        applicationId = "io.github.dian_sen.bandspoof"
         minSdk = 26
         // Preserve the existing runtime target; framework API 102 is a separate contract.
         targetSdk = 29
-        versionCode = 21
-        versionName = "0.7.5-dialcatalog"
+        versionCode = 22
+        versionName = "0.7.6-owner-package"
     }
 
     buildFeatures {

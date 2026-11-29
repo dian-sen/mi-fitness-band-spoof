@@ -1,34 +1,29 @@
-# 发布计划与操作
+# Publishing
 
-当前版本0.7.5-dialcatalog，versionCode 21，包名io.github.mifitness.bandspoof。用户已授权按“项目GitHub源码与发行资源 → LSPosed目录”顺序发布。此文是流程，只有真实远端结果才记为完成。
+Current package: io.github.dian_sen.bandspoof, version 0.7.6-owner-package, versionCode 22. The application ID was changed from io.github.mifitness.bandspoof to meet the LSPosed automatic namespace rule. All future versions must retain io.github.dian_sen.bandspoof as the applicationId/namespace and keep the matching Modern module entry and configuration identity; the old package is historical only. The old project release 21-0.7.5-dialcatalog is immutable and remains available. The package rename creates a separate installation; see [migration instructions](OWNER-PACKAGE-MIGRATION.md).
 
-**实际进度（2026-11-29）：** [0.7.5 Release](https://github.com/dian-sen/mi-fitness-band-spoof/releases/tag/21-0.7.5-dialcatalog)已公开，5个附件已匿名下载并核对SHA-256；[人工申诉 #2845](https://github.com/Xposed-Modules-Repo/submission/issues/2845)已提交，尚未获批或收录。详见[发布状态](PUBLICATION_STATUS.md)。
+The user authorized this order: publish complete source/docs to the project GitHub repository, publish matching release assets, then create a fresh LSPosed automatic submission. Record only observed remote results as complete. The new source/release and LSPosed issue are not yet published at this stage.
 
-## 项目GitHub仓库
+## Project repository and release
 
-1. 确认owner/repo、默认分支和实际写入身份；若已有仓库，先读取分支及文件差异，保留无关内容，不强推覆盖。
-2. 同步完整Android源码、资源、Wrapper、测试与文档；不提交私钥、机器配置、厂商APK/完整反编译脚本或用户原始日志。
-3. 执行构建/JVM测试，检查公开整理与成功0.7.5生产源码一致。
-4. 本版复用已成功反馈的原签名APK，保留0.7.5-dialcatalog/21和原证书。发行tag可统一用21-0.7.5-dialcatalog；上传APK、公共完整源码ZIP与SHA256SUMS.txt，正文使用[发行说明](../RELEASE_NOTES.md)。
-5. 读回远端提交、release、资源大小与hash，实际匿名下载核对，不把本地文件或draft当作已公开下载。
+The project remains https://github.com/dian-sen/mi-fitness-band-spoof, main branch. Before writing, verify the authenticated identity is dian-sen, read the current remote head, and compare every changed file. Preserve unrelated changes; never force-push. Publish the full source, resources, Gradle wrapper, tests and current docs. Exclude private keys, local SDK configuration, raw user logs, full vendor APKs/DEX/JS and generated build outputs. Run the documented build and tests from the exact source to be published.
 
-CI仅编译和测试，不持有既有发行私钥；生成的CI debug APK使用自己的证书，不替代既有升级资源。
+Create release tag 22-0.7.6-owner-package with the APK signed by the existing release certificate, full public source ZIP and SHA256SUMS.txt. Do not replace or edit the old 21-0.7.5-dialcatalog release. Read back the commit/tag/release and each asset; verify anonymously downloadable bytes and hashes before starting the LSPosed step. A draft or local asset is not a published release.
 
-## LSPosed / Xposed Modules Repository
+## Fresh LSPosed automatic submission
 
-依据[官方表单](https://modules.lsposed.org/submission/)、[申请说明](https://github.com/Xposed-Modules-Repo/submission)、[组织要求](https://github.com/Xposed-Modules-Repo)与[模块校验实现](https://github.com/Xposed-Modules-Repo/modules/blob/master/src/index.ts)核对，流程会更新，操作时以官方页面为准。
+The owner-qualified application ID is io.github.dian_sen.bandspoof. The automatic bot normalizes the issue author GitHub login; dian-sen becomes dian_sen. Submit only after the project source and release are public and verified. As the authenticated dian-sen account, create a NEW issue in https://github.com/Xposed-Modules-Repo/submission with title:
 
-1. 项目源仓库发行完成后，核查Xposed-Modules-Repo/io.github.mifitness.bandspoof是否已有条目及维护权限。已有条目直接更新，避免重复申请。
-2. 首次申请使用官方表单，标题为[submission] io.github.mifitness.bandspoof，附真实源码/release与简述。自动命名空间校验要求对应mifitness GitHub用户或公开所属组织成员；不满足时按官方appeal流程说明权属。保留升级包名与签名，不为自动通过临时改包名。
-3. 自动检查通过后，接受官方发行仓库的maintain邀请。需要时由管理员处理命名空间/权属申诉，不能承诺自动成功。
-4. 官方发行仓库放README.md、无扩展名SUMMARY和发行资源；源码仍放项目仓库。设置非空Description为模块显示名，Homepage指向真实支持页面。官方提示该维护角色修改description时使用GitHub网页。
-5. Release title必须为0.7.5-dialcatalog，tag为21-0.7.5-dialcatalog，正文为变化说明，发布时一并带最终有效APK；只增补asset可能不触发机器人。
-6. 本APK实际minApiVersion=102、targetApiVersion=102，并有META-INF/xposed/module.prop/java_init.list/scope.list。目录识别支持Modern模块，但有效元数据不等于任意框架可运行。
-7. 核查实际目录页面及版本、下载资源后再记“已收录”。提交issue、获批、建库、release和网站展示分别记录；项目源release不会自动等同目录发行。
+~~~text
+[submission] io.github.dian_sen.bandspoof
+~~~
 
-## 项目发布目标
+An edit to the previous rejected issue does not retrigger the opened-event check. Do not reuse the old package, rename an issue to mimic acceptance, or wait on the manual appeal. The official bot may accept and create a repository/invitation; acceptance is not the same as accepting the invitation, publishing the LSPosed repository README/SUMMARY/release, or appearing on the module website. Handle each only after it actually occurs and read back the resulting state. Do not claim the module is listed until the official directory page shows it.
 
-- 源码仓库：https://github.com/dian-sen/mi-fitness-band-spoof ，默认分支main。
-- 发行页：https://github.com/dian-sen/mi-fitness-band-spoof/releases ，本版tag为21-0.7.5-dialcatalog。
-- 发布身份为仓库所有者dian-sen。现有模块包名io.github.mifitness.bandspoof与该用户名不相同，首次LSPosed申请需要按官方命名空间规则核验或人工申诉；升级包名与签名保留。
-- 项目统一源码许可证尚未选定；没有擅自指定MIT/Apache，也不把第三方许可证当作项目统一授权。
+Official rule implementation reviewed at submission commit d0bc3244323a31519a51ea4e2cb6f1e2320b0cce: [bot namespace and issue checks](https://github.com/Xposed-Modules-Repo/submission/blob/d0bc3244323a31519a51ea4e2cb6f1e2320b0cce/src/bot.ts). The package prefix derives from the issue author normalized login, not a display name.
+
+## Historical status
+
+The old manual appeal #2845 and old package submission history are not modified by the package migration. New automatic issue acceptance, repository invite, LSPosed release metadata and website listing must each be recorded separately after remote verification.
+
+The project has not selected a unified source license. Do not add a blanket MIT/Apache grant; preserve third-party notices.

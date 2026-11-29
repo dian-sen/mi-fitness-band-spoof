@@ -6,7 +6,7 @@ param(
     [Parameter(Mandatory)][string]$EvidenceDirectory
 )
 $ErrorActionPreference = 'Stop'
-$module = 'io.github.mifitness.bandspoof'
+$module = 'io.github.dian_sen.bandspoof'
 $project = Split-Path $PSScriptRoot
 $catalog = Get-Content -Raw -Encoding UTF8 (Join-Path $project 'app\src\main\assets\model_catalog.json') | ConvertFrom-Json
 $null = New-Item -ItemType Directory -Force -Path $EvidenceDirectory

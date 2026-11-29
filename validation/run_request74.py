@@ -17,7 +17,7 @@ exe=".exe" if os.name=="nt" else ""
 J=a.java_home/"bin"
 O=BASE/"request74/build";O.mkdir(parents=True,exist_ok=True)
 C=O/"classes";C.mkdir(exist_ok=True)
-P=BASE.parent/"app/src/main/java/io/github/mifitness/bandspoof"
+P=BASE.parent/"app/src/main/java/io/github/dian_sen/bandspoof"
 commands=[]
 def run(args):
  q=subprocess.run(list(map(str,args)),cwd=BASE,text=True,encoding="utf-8",errors="replace",capture_output=True)
@@ -27,7 +27,7 @@ def run(args):
  if q.stdout:print(q.stdout[-4000:])
 names=["ModelPolicy","JsBundlePatcher","DownloadOnlyJsPatcher","DialCachePatcher","DecryptedJsPatcher","DownloadRequestModelPatcher","RequestCallsitePatcher"]
 run([J/("javac"+exe),"-encoding","UTF-8","-d",C,*[P/(x+".java") for x in names],BASE/"RequestFixture74.java"])
-run([J/("java"+exe),"-cp",C,"io.github.mifitness.bandspoof.RequestFixture74",O,a.builtin359002.resolve(),a.hot359002.resolve(),a.builtin361000.resolve()])
+run([J/("java"+exe),"-cp",C,"io.github.dian_sen.bandspoof.RequestFixture74",O,a.builtin359002.resolve(),a.hot359002.resolve(),a.builtin361000.resolve()])
 for f in sorted(O.glob("*-traced.js")):run([a.node,"--check",f])
 run([a.node,BASE/"request74_behavior.cjs",O])
 print("Actual production request-probe validation passed")

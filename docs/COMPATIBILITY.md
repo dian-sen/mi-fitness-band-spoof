@@ -1,6 +1,6 @@
 # 适配版本与实测范围
 
-模块包名io.github.mifitness.bandspoof，当前0.7.5-dialcatalog/21；目标com.mi.health主进程。
+模块包名io.github.dian_sen.bandspoof，当前0.7.6-owner-package/22；目标com.mi.health主进程。包名迁移不改变机型Hook行为；与旧io.github.mifitness.bandspoof版本并列安装且设置隔离。
 
 | 应用版本 | versionCode | 实现与用户反馈 |
 | --- | --- | --- |
