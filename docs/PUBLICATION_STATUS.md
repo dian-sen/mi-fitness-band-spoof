@@ -1,5 +1,25 @@
 # 发布状态
 
+## 0.7.7-adaptive（2026-11-30）
+
+当前版本为 0.7.7-adaptive / versionCode 23，tag 23-0.7.7-adaptive。用户已明确授权发布，下列状态于 2026-11-29T17:32:05.380260+00:00 独立读回确认。
+
+| 项目 | 已核验状态 |
+| --- | --- |
+| [发行源码](https://github.com/dian-sen/mi-fitness-band-spoof/tree/29784181f481b30800818047528da776fc12a2b4) | 221 份发行文件逐项核验 Git blob 与权限，保留既有发布状态文档；未 force-push |
+| [项目 Release](https://github.com/dian-sen/mi-fitness-band-spoof/releases/tag/23-0.7.7-adaptive) | 非草稿、非预发行，已设为 latest；7 份附件均已匿名下载逐字节和 SHA-256 核验 |
+| [LSPosed 分发 Release](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof/releases/tag/23-0.7.7-adaptive) | 非草稿、非预发行，已设为 latest；APK 与校验清单均已匿名下载核验，APK 与项目发行完全一致 |
+| 分发说明 | 既有分发仓库 README 与 SUMMARY 已更新并读回；没有重新申请模块或改动旧版发行 |
+| [官方目录](https://modules.lsposed.org/module/io.github.dian_sen.bandspoof/) | 既有目录已收录；本次抓取尚未确认新版本下载入口，索引同步独立于仓库发布 |
+
+- APK SHA-256：a136fe7a8df5f41facfe358b621969a7a864bfe64aad1a65cae5eeb62c1f983c。
+- 源码 ZIP SHA-256：3e76115a12e8170f57fe59d55eb379c11080e7dee151cf42b1d6e728f64107ff。
+- 245 项 JVM 测试、102 原生场景、342 自适配场景及旧版全文回归等离线工程证据见 [验证记录](../VERIFICATION-0.7.7.md)。本版没有 Android/LSPosed 设备实测，不保证任意未来版本兼容。
+- 保留包名 io.github.dian_sen.bandspoof 与既有签名，同包同证的 0.7.6 可覆盖升级；API102、全部 18 项安装保护、原购买/试用/授权及设备身份边界不变。
+- main 上本次发布状态文档更新不改动发行 tag、APK 或源码 ZIP；归档中的发布标记是本地验收时的历史快照。
+
+## 0.7.6 历史发布快照（2026-11-29）
+
 记录日期：2026-11-29。当前版本为 `0.7.6-owner-package` / versionCode `22`，当前及后续版本统一使用包名 `io.github.dian_sen.bandspoof`。
 
 | 项目 | 已核验状态 |
