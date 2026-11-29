@@ -9,10 +9,10 @@
 | [新自动申请 #2853](https://github.com/Xposed-Modules-Repo/submission/issues/2853) | 由 dian-sen 提交，XposedBot 已批准并关闭 |
 | [LSPosed 专用仓库](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof) | 维护邀请已接受，README.md 与 SUMMARY 已发布；仅包含发行说明，不复制完整源码 |
 | [LSPosed 0.7.6 Release](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof/releases/tag/22-0.7.6-owner-package) | APK 与 SHA256SUMS.txt 已公开，两份附件均已匿名下载核验；APK 与项目发行逐字节一致 |
-| 仓库展示名称 Description | 尚为空。官方审批说明要求通过 GitHub 网页填写；当前 Edge 中 GitHub 显示未登录，需维护者登录后完成 |
+| 仓库展示名称 Description | 已通过 GitHub 网页保存为“表盘商店机型选择”；公开 GitHub API 独立读回一致，仓库 updated_at 为 2026-11-29T09:36:15Z |
 | [官方模块目录](https://modules.lsposed.org/module/io.github.dian_sen.bandspoof/) | 本次核验返回 404 / Not Found；尚未完成目录收录 |
 
-自动批准、接受邀请、仓库发行和网站目录收录分别记录。Description 补齐后仍需复查目录；官方说明允许处理时间，不把 Release 已公开写成目录已上架。
+自动批准、接受邀请、仓库发行和网站目录收录分别记录。Description 与 Release 要求均已完成；本次目录核验仍为 404，当前状态为等待官方同步。官方审批留言说明，全部要求满足后超过 3 个工作日仍未显示时才提交反馈；不把仓库配置完成或 Release 已公开写成目录已上架。
 
 ## 发行与迁移
 
