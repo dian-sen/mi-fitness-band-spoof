@@ -1,0 +1,1574 @@
+{
+  "schema": 1,
+  "collected_at_utc": "2026-11-21T03:37:44+00:00",
+  "sources": [
+    {
+      "source_url": "https://hlth.io.mi.com/app/v1/product/get_config_info_by_category?locale=zh_cn&data=%7B%22category%22%3A%22wearable%22%7D",
+      "response_sha256": "b40366733dc2ac05d82682c71e5055331f34bb106658499b80795bbcf2ab73e7",
+      "region": "CN"
+    },
+    {
+      "source_url": "https://sg.hlth.io.mi.com/app/v1/product/get_config_info_by_category?locale=en_us&data=%7B%22category%22%3A%22wearable%22%7D",
+      "response_sha256": "dac41ab21cd4598646dba8ec1d9ba108f907bf26c412719dced216123d8d1fe7",
+      "region": "SG"
+    },
+    {
+      "source_url": "https://de.hlth.io.mi.com/app/v1/product/get_config_info_by_category?locale=en_us&data=%7B%22category%22%3A%22wearable%22%7D",
+      "response_sha256": "5383a7e161966576d79721bfaa0c0cf2b3a76820728e9164dc5a3be30a0546c4",
+      "region": "DE"
+    }
+  ],
+  "scope_note": "Catalog region records indicate presence in product configuration, not a claim of retail availability or full runtime validation.",
+  "models": [
+    {
+      "model": "miwear.watch.m66",
+      "official_name": "小米手环8",
+      "label": "小米手环8（国行）",
+      "family": "小米手环 8",
+      "product_id": 11814,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.m66nfc",
+      "official_name": "小米手环8 NFC版",
+      "label": "小米手环8 NFC版（国行）",
+      "family": "小米手环 8",
+      "product_id": 11816,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "lchz.watch.m67",
+      "official_name": "小米手环8 Pro",
+      "label": "小米手环8 Pro（国行）",
+      "family": "小米手环 8 Pro",
+      "product_id": 13188,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.m66dsn",
+      "official_name": "小米手环8 迪士尼100周年限定版",
+      "label": "小米手环8 迪士尼100周年限定版（国行）",
+      "family": "小米手环 8",
+      "product_id": 14215,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "lchz.watch.m67ys",
+      "official_name": "小米手环8 Pro 原神定制版",
+      "label": "小米手环8 Pro 原神定制版（国行）",
+      "family": "小米手环 8 Pro",
+      "product_id": 16859,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.n66cn",
+      "official_name": "小米手环9",
+      "label": "小米手环9（国行）",
+      "family": "小米手环 9",
+      "product_id": 17575,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.n66nfc",
+      "official_name": "小米手环9 NFC版",
+      "label": "小米手环9 NFC版（国行）",
+      "family": "小米手环 9",
+      "product_id": 17576,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.n66tc",
+      "official_name": "小米手环9 陶瓷特别版",
+      "label": "小米手环9 陶瓷特别版（国行）",
+      "family": "小米手环 9",
+      "product_id": 17992,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.n67cn",
+      "official_name": "小米手环9 Pro",
+      "label": "小米手环9 Pro（国行）",
+      "family": "小米手环 9 Pro",
+      "product_id": 19330,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.o66cn",
+      "official_name": "小米手环10",
+      "label": "小米手环10（国行）",
+      "family": "小米手环 10",
+      "product_id": 23034,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.o66nfc",
+      "official_name": "小米手环10 NFC版",
+      "label": "小米手环10 NFC版（国行）",
+      "family": "小米手环 10",
+      "product_id": 23035,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.o66tc",
+      "official_name": "小米手环10 陶瓷版",
+      "label": "小米手环10 陶瓷版（国行）",
+      "family": "小米手环 10",
+      "product_id": 23036,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.o66lj",
+      "official_name": "小米手环10 耀影金特别版",
+      "label": "小米手环10 耀影金特别版（国行）",
+      "family": "小米手环 10",
+      "product_id": 24968,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.p67cn",
+      "official_name": "小米手环10 Pro",
+      "label": "小米手环10 Pro（国行）",
+      "family": "小米手环 10 Pro",
+      "product_id": 29598,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.p67tc",
+      "official_name": "小米手环10 Pro 陶瓷版",
+      "label": "小米手环10 Pro 陶瓷版（国行）",
+      "family": "小米手环 10 Pro",
+      "product_id": 29599,
+      "catalog_regions": [
+        "CN"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.m66gl",
+      "official_name": "Xiaomi Smart Band 8",
+      "label": "小米手环 8（国际版）",
+      "family": "小米手环 8",
+      "product_id": 11817,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "lchz.watch.m67gl",
+      "official_name": "Xiaomi Smart Band 8 Pro",
+      "label": "小米手环 8 Pro（国际版）",
+      "family": "小米手环 8 Pro",
+      "product_id": 16819,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.n66gl",
+      "official_name": "Xiaomi Smart Band 9",
+      "label": "小米手环 9（国际版）",
+      "family": "小米手环 9",
+      "product_id": 17577,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.n66gln",
+      "official_name": "Xiaomi Smart Band 9 NFC",
+      "label": "小米手环 9 NFC（国际版）",
+      "family": "小米手环 9",
+      "product_id": 17578,
+      "catalog_regions": [
+        "SG"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.n67gl",
+      "official_name": "Xiaomi Smart Band 9 Pro",
+      "label": "小米手环 9 Pro（国际版）",
+      "family": "小米手环 9 Pro",
+      "product_id": 18716,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.o66gl",
+      "official_name": "Xiaomi Smart Band 10",
+      "label": "小米手环 10（国际版）",
+      "family": "小米手环 10",
+      "product_id": 23039,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.o66gln",
+      "official_name": "Xiaomi Smart Band 10 NFC",
+      "label": "小米手环 10 NFC（国际版）",
+      "family": "小米手环 10",
+      "product_id": 23040,
+      "catalog_regions": [
+        "SG"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.o66glt",
+      "official_name": "Xiaomi Smart Band 10 Ceramic Edition",
+      "label": "小米手环 10 陶瓷版（国际版）",
+      "family": "小米手环 10",
+      "product_id": 24969,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.o66glp",
+      "official_name": "Xiaomi Smart Band 10 Glimmer Edition",
+      "label": "小米手环 10 璀璨版（国际版）",
+      "family": "小米手环 10",
+      "product_id": 26876,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.p67glt",
+      "official_name": "Xiaomi Smart Band 10 Pro Ceramic Edition",
+      "label": "小米手环 10 Pro 陶瓷版（国际版）",
+      "family": "小米手环 10 Pro",
+      "product_id": 29600,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.p67gl",
+      "official_name": "Xiaomi Smart Band 10 Pro",
+      "label": "小米手环 10 Pro（国际版）",
+      "family": "小米手环 10 Pro",
+      "product_id": 29601,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "miwear.watch.p67gln",
+      "official_name": "Xiaomi Smart Band 10 Pro NFC",
+      "label": "小米手环 10 Pro NFC（国际版）",
+      "family": "小米手环 10 Pro",
+      "product_id": 33343,
+      "catalog_regions": [
+        "SG",
+        "DE"
+      ],
+      "watchface": true
+    },
+    {
+      "model": "hqbd3.watch.l67",
+      "label": "小米手环 7 Pro（固件仓库预设·未验证）",
+      "family": "小米手环 7 Pro",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/12",
+            "confirmed": true,
+            "upstream_name": "小米手环 7 Pro",
+            "note": "类手表形态，官方欢迎语确认"
+          }
+        ]
+      }
+    },
+    {
+      "model": "lchz.watch.m65ac",
+      "label": "名称未确认（lchz.watch.m65ac）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/54",
+            "confirmed": false,
+            "upstream_name": "未知设备（推测 REDMI Watch 4 Active 系列）",
+            "note": "lchz 系列，与 m65s 同代（ac 疑为 Active）；固件 v1.0.82 版本低，疑为新上架设备"
+          }
+        ]
+      }
+    },
+    {
+      "model": "lchz.watch.m65s",
+      "label": "名称未确认（lchz.watch.m65s）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/55",
+            "confirmed": false,
+            "upstream_name": "未知设备（推测 REDMI Watch 4 Active 系列）",
+            "note": "lchz 系列；海外市场已确认 Redmi Watch 4 Active 机型存在（2024 底/2025 发售的预算款）"
+          }
+        ]
+      }
+    },
+    {
+      "model": "lchz.watch.n65",
+      "label": "REDMI Watch 4（固件仓库预设·未验证）",
+      "family": "REDMI Watch",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/22",
+            "confirmed": true,
+            "upstream_name": "REDMI Watch 4",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n65/aliases",
+            "family_name": "REDMI Watch 4"
+          }
+        ]
+      }
+    },
+    {
+      "model": "lchz.watch.n65gl",
+      "label": "名称未确认（lchz.watch.n65gl）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n65/aliases",
+            "family_name": "REDMI Watch 4"
+          }
+        ]
+      }
+    },
+    {
+      "model": "midr.watch.ds",
+      "label": "小米手表 Color（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/27",
+            "confirmed": true,
+            "upstream_name": "小米手表 Color",
+            "note": "官方更新说明标题：小米手表Color"
+          }
+        ]
+      }
+    },
+    {
+      "model": "midr.watch.k62",
+      "label": "名称未确认（midr.watch.k62）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/53",
+            "confirmed": false,
+            "upstream_name": "未知设备（midr 系列）",
+            "note": "暂未查到公开对照"
+          }
+        ]
+      }
+    },
+    {
+      "model": "midr.watch.k63",
+      "label": "名称未确认（midr.watch.k63）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/52",
+            "confirmed": false,
+            "upstream_name": "未知设备（midr 系列）",
+            "note": "暂未查到公开对照"
+          }
+        ]
+      }
+    },
+    {
+      "model": "midr.watch.k65",
+      "label": "名称未确认（midr.watch.k65）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/51",
+            "confirmed": false,
+            "upstream_name": "未知设备（midr 系列）",
+            "note": "暂未查到公开对照"
+          }
+        ]
+      }
+    },
+    {
+      "model": "midr.watch.m62a",
+      "label": "名称未确认（midr.watch.m62a）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/50",
+            "confirmed": false,
+            "upstream_name": "未知设备（midr 系列）",
+            "note": "暂未查到公开对照"
+          }
+        ]
+      }
+    },
+    {
+      "model": "midr.watch.m62s",
+      "label": "名称未确认（midr.watch.m62s）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/49",
+            "confirmed": false,
+            "upstream_name": "未知设备（midr 系列）",
+            "note": "暂未查到公开对照"
+          }
+        ]
+      }
+    },
+    {
+      "model": "midr.watch.sports",
+      "label": "名称未确认（midr.watch.sports）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/48",
+            "confirmed": false,
+            "upstream_name": "未知设备（midr 系列）",
+            "note": "暂未查到公开对照"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.band01",
+      "label": "名称未确认（mijia.watch.band01）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/40",
+            "confirmed": false,
+            "upstream_name": "Redmi 手环（初代）",
+            "note": "待确认"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.l61",
+      "label": "小米手表 S1 Pro（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/28",
+            "confirmed": true,
+            "upstream_name": "小米手表 S1 Pro",
+            "note": "OronBox 设备目录确认：l61 = Xiaomi Watch S1 Pro"
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/l61/aliases",
+            "family_name": "Xiaomi Watch S1 Pro"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.m69",
+      "label": "Redmi 手环 2（固件仓库预设·未验证）",
+      "family": "Redmi 手环",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/0",
+            "confirmed": true,
+            "upstream_name": "Redmi 手环 2",
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.n60",
+      "label": "名称未确认（mijia.watch.n60）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/43",
+            "confirmed": false,
+            "upstream_name": "mijia.watch.n60",
+            "note": "未知设备（未在对照表）"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.n60e",
+      "label": "名称未确认（mijia.watch.n60e）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/56",
+            "confirmed": false,
+            "upstream_name": "未知设备（血压类）",
+            "note": "更新说明仅含「血压创新研究功能更新」，疑为米家系血压/健康监测设备"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.n62",
+      "label": "小米手表 S3（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/29",
+            "confirmed": true,
+            "upstream_name": "小米手表 S3",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n62/aliases",
+            "family_name": "Xiaomi Watch S3"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.n62car",
+      "label": "小米手表 S3 SU7 限定版（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/31",
+            "confirmed": true,
+            "upstream_name": "小米手表 S3 SU7 限定版",
+            "note": "官方欢迎语：Xiaomi Watch S3 eSIM（硬件为 eSIM 版）"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.n62cg",
+      "label": "小米手表 S3 SU7 限定版（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/30",
+            "confirmed": true,
+            "upstream_name": "小米手表 S3 SU7 限定版",
+            "note": "同 n62car，官方欢迎语同为 Xiaomi Watch S3 eSIM"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.n62lte",
+      "label": "小米手表 S3 eSIM 版（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/32",
+            "confirmed": true,
+            "upstream_name": "小米手表 S3 eSIM 版",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n62/aliases",
+            "family_name": "Xiaomi Watch S3"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.n62s",
+      "label": "小米手表 S4 Sport（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/35",
+            "confirmed": true,
+            "upstream_name": "小米手表 S4 Sport",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o62/aliases",
+            "family_name": "Xiaomi Watch S4"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.n62w",
+      "label": "名称未确认（mijia.watch.n62w）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n62/aliases",
+            "family_name": "Xiaomi Watch S3"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.o62",
+      "label": "小米手表 S4（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/33",
+            "confirmed": true,
+            "upstream_name": "小米手表 S4",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o62/aliases",
+            "family_name": "Xiaomi Watch S4"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.o62gl",
+      "label": "名称未确认（mijia.watch.o62gl）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o62/aliases",
+            "family_name": "Xiaomi Watch S4"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.o62lte",
+      "label": "小米手表 S4 eSIM 版（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/36",
+            "confirmed": true,
+            "upstream_name": "小米手表 S4 eSIM 版",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o62/aliases",
+            "family_name": "Xiaomi Watch S4"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.o62m",
+      "label": "小米手表 S4 15 周年版（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/34",
+            "confirmed": true,
+            "upstream_name": "小米手表 S4 15 周年版",
+            "note": "XRING INSIDE，官方欢迎语：Xiaomi Watch S4 eSIM"
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o62m/aliases",
+            "family_name": "Xiaomi Watch S4 15周年纪念版"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mijia.watch.v1",
+      "label": "名称未确认（mijia.watch.v1）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/47",
+            "confirmed": false,
+            "upstream_name": "未知设备",
+            "note": "暂未查到公开对照"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.m66gln",
+      "label": "名称未确认（miwear.watch.m66gln）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/m66/aliases",
+            "family_name": "Xiaomi Smart Band 8"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.m66tc",
+      "label": "名称未确认（miwear.watch.m66tc）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/m66/aliases",
+            "family_name": "Xiaomi Smart Band 8"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.n66",
+      "label": "名称未确认（miwear.watch.n66）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n66/aliases",
+            "family_name": "Xiaomi Smart Band 9"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.n67",
+      "label": "名称未确认（miwear.watch.n67）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n67/aliases",
+            "family_name": "Xiaomi Smart Band 9 Pro"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.n69",
+      "label": "名称未确认（miwear.watch.n69）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n69/aliases",
+            "family_name": "Xiaomi Smart Band 9 Active"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.n69cn",
+      "label": "Redmi 手环 3（固件仓库预设·未验证）",
+      "family": "Redmi 手环",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/1",
+            "confirmed": true,
+            "upstream_name": "Redmi 手环 3",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n69/aliases",
+            "family_name": "Xiaomi Smart Band 9 Active"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.n69gl",
+      "label": "名称未确认（miwear.watch.n69gl）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/n69/aliases",
+            "family_name": "Xiaomi Smart Band 9 Active"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.o63",
+      "label": "小米手表 S4（41mm）（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/37",
+            "confirmed": true,
+            "upstream_name": "小米手表 S4（41mm）",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o63/aliases",
+            "family_name": "Xiaomi Watch S4 41mm"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.o63w",
+      "label": "名称未确认（miwear.watch.o63w）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o63/aliases",
+            "family_name": "Xiaomi Watch S4 41mm"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.o65",
+      "label": "REDMI Watch 5（固件仓库预设·未验证）",
+      "family": "REDMI Watch",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/23",
+            "confirmed": true,
+            "upstream_name": "REDMI Watch 5",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o65/aliases",
+            "family_name": "REDMI Watch 5"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.o65m",
+      "label": "REDMI Watch 5 eSIM（固件仓库预设·未验证）",
+      "family": "REDMI Watch",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/24",
+            "confirmed": true,
+            "upstream_name": "REDMI Watch 5 eSIM",
+            "note": "XRING INSIDE"
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o65m/aliases",
+            "family_name": "REDMI Watch 5 eSIM"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.o65w",
+      "label": "名称未确认（miwear.watch.o65w）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o65/aliases",
+            "family_name": "REDMI Watch 5"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.o66",
+      "label": "名称未确认（miwear.watch.o66）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/o66/aliases",
+            "family_name": "Xiaomi Smart Band 10"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.p62",
+      "label": "小米手表 S5（46mm）（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/39",
+            "confirmed": true,
+            "upstream_name": "小米手表 S5（46mm）",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/p62/aliases",
+            "family_name": "Xiaomi Watch S5"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.p62g",
+      "label": "名称未确认（miwear.watch.p62g）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/p62/aliases",
+            "family_name": "Xiaomi Watch S5"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.p62lte",
+      "label": "小米手表 S5 eSIM（46mm）（固件仓库预设·未验证）",
+      "family": "小米手表",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/38",
+            "confirmed": true,
+            "upstream_name": "小米手表 S5 eSIM（46mm）",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/p62/aliases",
+            "family_name": "Xiaomi Watch S5"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.p65",
+      "label": "REDMI Watch 6（固件仓库预设·未验证）",
+      "family": "REDMI Watch",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/25",
+            "confirmed": true,
+            "upstream_name": "REDMI Watch 6",
+            "note": ""
+          },
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/p65/aliases",
+            "family_name": "REDMI Watch 6"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.p65gl",
+      "label": "名称未确认（miwear.watch.p65gl）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/p65/aliases",
+            "family_name": "REDMI Watch 6"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.p65gln",
+      "label": "名称未确认（miwear.watch.p65gln）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/p65/aliases",
+            "family_name": "REDMI Watch 6"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.p67",
+      "label": "名称未确认（miwear.watch.p67）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/devices-map.json",
+            "pointer": "/xiaomi/p67/aliases",
+            "family_name": "Xiaomi Smart Band 10 Pro"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.q63",
+      "label": "名称未确认（miwear.watch.q63）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/44",
+            "confirmed": false,
+            "upstream_name": "miwear.watch.q63",
+            "note": "未知设备（未在对照表）"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.q65acn",
+      "label": "REDMI Watch 6 活力版（固件仓库预设·未验证）",
+      "family": "REDMI Watch",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/26",
+            "confirmed": true,
+            "upstream_name": "REDMI Watch 6 活力版",
+            "note": "官方欢迎语：REDMI Watch 6 活力版"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.q66cn",
+      "label": "小米手环 11（固件仓库预设·未验证）",
+      "family": "小米手环 11",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/9",
+            "confirmed": true,
+            "upstream_name": "小米手环 11",
+            "note": "官方欢迎语：Xiaomi Smart Band 11"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.q66nfc",
+      "label": "小米手环 11 NFC（固件仓库预设·未验证）",
+      "family": "小米手环 11",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/10",
+            "confirmed": true,
+            "upstream_name": "小米手环 11 NFC",
+            "note": "官方欢迎语：Xiaomi Smart Band 11"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.q66tc",
+      "label": "小米手环 11 陶瓷版（固件仓库预设·未验证）",
+      "family": "小米手环 11",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "upstream_named",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/11",
+            "confirmed": true,
+            "upstream_name": "小米手环 11 陶瓷版",
+            "note": "官方欢迎语：Xiaomi Smart Band 11"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.q66u",
+      "label": "名称未确认（miwear.watch.q66u）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/45",
+            "confirmed": false,
+            "upstream_name": "miwear.watch.q66u",
+            "note": "未知设备（未在对照表）"
+          }
+        ]
+      }
+    },
+    {
+      "model": "miwear.watch.q69cn",
+      "label": "名称未确认（miwear.watch.q69cn）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/46",
+            "confirmed": false,
+            "upstream_name": "miwear.watch.q69cn",
+            "note": "未知设备（未在对照表）"
+          }
+        ]
+      }
+    },
+    {
+      "model": "mj1205.motion.ecg",
+      "label": "名称未确认（mj1205.motion.ecg）",
+      "family": "名称未确认",
+      "watchface": null,
+      "catalog_only": true,
+      "catalog_evidence": {
+        "repo": "hrk666666/firmware-archives-public",
+        "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+        "status": "name_unconfirmed",
+        "sources": [
+          {
+            "path": "docs/data.json",
+            "pointer": "/devices/57",
+            "confirmed": false,
+            "upstream_name": "米家系心电/血压类设备（推测）",
+            "note": "推测为米家系心电/血压类设备"
+          }
+        ]
+      }
+    }
+  ],
+  "catalog_audit": {
+    "upstream_repo": "hrk666666/firmware-archives-public",
+    "commit": "8a657294085ca5f54466fcd00175605c1ef9e1bb",
+    "commit_utc": "2026-11-27T11:07:05Z",
+    "audit_date": "2026-11-28",
+    "source_files": [
+      "README.md",
+      "docs/devices-map.json",
+      "docs/data.json"
+    ],
+    "counts": {
+      "baseline": 27,
+      "archive_devices": 58,
+      "map_families": 21,
+      "map_aliases": 153,
+      "unique_full_tokens": 83,
+      "new_rows": 56,
+      "new_named": 24,
+      "new_name_unconfirmed": 32,
+      "explicitly_not_applicable": 0,
+      "shorthand_spellings_excluded": 6
+    }
+  },
+  "firmware_catalog_note": "The 56 firmware-repository presets do not confirm watchface capability. Names without confirmed upstream attribution are explicitly marked. Original 27 product-configuration rows are retained unchanged; no new product IDs or regions are inferred."
+}

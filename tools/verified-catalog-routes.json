@@ -1,0 +1,26 @@
+{
+  "source": "https://skytree.gnr.mi-img.com/skytree/B21D1D9AB7F6E28326A8771377D84273_1794305231968.zip",
+  "dialVersion": "11.314.17",
+  "dialScriptSha256": "3c9d66da69a54db03a6d54a9b335a7a49b6543dac75ec3e0e3d7afde4019cf96",
+  "routes": [
+    "/ops/v1/mall/watchface/index",
+    "/ops/v1/mall/watchface/operation",
+    "/ops/v1/mall/watchface/tab",
+    "/ops/v1/mall/watchface/multi-tab",
+    "/ops/v1/mall/v4/watchface/index",
+    "/ops/v1/mall/v4/watchface/operation",
+    "/ops/v1/mall/v4/watchface/tab",
+    "/ops/v1/mall/v4/watchface/tab_navigate_v2",
+    "/ops/v1/mall/v4/category/watchface/tab",
+    "/ops/v1/mall/v4/watchface/leader_board",
+    "/ops/v1/mall/v4/watchface/leader_board/config",
+    "/ops/v1/mall/v4/creator/watchface/list",
+    "/ops/v1/mall/v4/watchface/topic_list",
+    "/ops/v1/mall/v4/watchface/hotwords",
+    "/ops/v1/mall/v4/watchface/placeholder",
+    "/ops/v1/paidwatchface/list",
+    "/ops/v1/paidwatchface/v4/list",
+    "/ops/v1/paidwatchface/operation/list",
+    "/ops/v1/paidwatchface/tab/all"
+  ]
+}
