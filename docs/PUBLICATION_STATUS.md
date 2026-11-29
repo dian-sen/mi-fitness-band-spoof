@@ -10,7 +10,7 @@
 | [LSPosed 专用仓库](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof) | 维护邀请已接受，README.md 与 SUMMARY 已发布；仅包含发行说明，不复制完整源码 |
 | [LSPosed 0.7.6 Release](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof/releases/tag/22-0.7.6-owner-package) | APK 与 SHA256SUMS.txt 已公开，两份附件均已匿名下载核验；APK 与项目发行逐字节一致 |
 | 仓库展示名称 Description | 已通过 GitHub 网页保存为“表盘商店机型选择”；公开 GitHub API 独立读回一致 |
-| Home Page 支持链接 | 已通过 GitHub 网页保存为 https://github.com/dian-sen/mi-fitness-band-spoof/issues；网页与公开 API 读回一致 |
+| Home Page 支持链接 | 已通过 GitHub 网页保存为[项目问题反馈](https://github.com/dian-sen/mi-fitness-band-spoof/issues)；网页与公开 API 读回一致 |
 | [官方模块目录](https://modules.lsposed.org/module/io.github.dian_sen.bandspoof/) | 2026-11-29 18:02:23（Asia/Shanghai）核验为 HTTP 200，显示正确包名、0.7.6-owner-package 稳定版及 APK/校验文件下载入口，已收录 |
 
 自动批准、接受邀请、仓库发行和网站目录收录均已分别核验完成。早先 17:50 的核验仍为 404，18:02 的官方目录已返回 200；同一时段补全了 Home Page，但没有证据证明该字段变更就是目录开始显示的原因。当前状态为已收录，不再等待目录同步。本次仅补全仓库资料和发布状态文档，现有发行 tag、APK、源码 ZIP 与附件均保持原样。
