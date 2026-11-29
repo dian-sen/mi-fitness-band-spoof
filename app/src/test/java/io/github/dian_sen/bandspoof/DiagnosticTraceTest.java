@@ -62,6 +62,16 @@ public class DiagnosticTraceTest {
         assertFalse(log.get(0).contains("SECRET"));
     }
 
+    @Test public void unknownVersionIsMetadataAndStillReportsCapabilityProbe() {
+        List<String> log = new ArrayList<>();
+        DiagnosticTrace trace = new DiagnosticTrace(log::add, 128, 8);
+        trace.version(999999, false);
+        assertEquals(1, log.size());
+        assertTrue(log.get(0).contains("versionCode=999999 knownVersion=false"));
+        assertTrue(log.get(0).endsWith("compatibility=CAPABILITY_PROBE"));
+        assertFalse(log.get(0).contains("supported=false"));
+    }
+
     @Test public void budgetIsBoundedPerEventAndGlobally() {
         List<String> log = new ArrayList<>();
         DiagnosticTrace trace = new DiagnosticTrace(log::add, 3, 2);

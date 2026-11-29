@@ -52,13 +52,14 @@ public final class CatalogHook extends XposedModule {
 
     private void initialize(Context context, ClassLoader loader, HookEngine engine) {
         try {
-            PackageInfo info = context.getPackageManager().getPackageInfo(ConfigContract.TARGET_PACKAGE, 0);
-            ConfigContract.WireProfile wire = ConfigContract.wireProfile(info.versionName, info.versionCode);
-            try { DiagnosticTrace.INSTANCE.version(info.versionCode, wire != null); } catch (Throwable ignored) {}
-            if (wire == null) {
-                ModuleLog.log("Unverified app version; keep original: " + info.versionName + "/" + info.versionCode);
-                return;
-            }
+            // Version may retain the old optional catalog choice, but never selects protection.
+            boolean catalogProbe = true;
+            try {
+                PackageInfo info = context.getPackageManager().getPackageInfo(ConfigContract.TARGET_PACKAGE, 0);
+                catalogProbe = ConfigContract.catalogProbeEnabled(info.versionName, info.versionCode);
+                DiagnosticTrace.INSTANCE.version(info.versionCode,
+                        ConfigContract.isKnownVersion(info.versionName, info.versionCode));
+            } catch (Throwable ignored) { /* Capabilities can still be checked without version metadata. */ }
             // Framework-managed remote preferences are read-only in the target process.
             // A missing/broken service is not permission to fall back to world-readable/private files.
             SharedPreferences prefs = getRemotePreferences(ConfigContract.PREFERENCES);
@@ -69,11 +70,16 @@ public final class CatalogHook extends XposedModule {
                 ModuleLog.log("Remote configuration disabled/invalid; keep original");
                 return;
             }
-            if (!DownloadOnlyGuard.install(context, loader, wire, engine)) return;
-            PaidDownloadDiagnostics.install(loader, engine);
-            boolean businessReady = BusinessDiagnostics.install(loader, engine);
-            ModuleLog.log("BIZDIAG69 receiverReady=" + businessReady);
-            CatalogRequestHooks.install(context, loader, policy, engine, wire == ConfigContract.WireProfile.V361);
+            if (!DownloadOnlyGuard.install(context, loader, engine)) return;
+            try { PaidDownloadDiagnostics.install(loader, engine); }
+            catch (Throwable failure) { ModuleLog.log("Paid observer unavailable: " + failure.getClass().getSimpleName()); }
+            try {
+                boolean businessReady = BusinessDiagnostics.install(loader, engine);
+                ModuleLog.log("BIZDIAG69 receiverReady=" + businessReady);
+            } catch (Throwable failure) {
+                ModuleLog.log("Business observer unavailable: " + failure.getClass().getSimpleName());
+            }
+            CatalogRequestHooks.install(context, loader, policy, engine, catalogProbe);
             ModuleLog.log(policy.spoofModel
                     ? "Configuration registered: read model substitution + download-only (restart-scoped)"
                     : "Configuration registered: same-model download-only; catalog/detail model untouched");

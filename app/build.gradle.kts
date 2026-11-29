@@ -13,8 +13,8 @@ android {
         minSdk = 26
         // Preserve the existing runtime target; framework API 102 is a separate contract.
         targetSdk = 29
-        versionCode = 22
-        versionName = "0.7.6-owner-package"
+        versionCode = 23
+        versionName = "0.7.7-adaptive"
     }
 
     buildFeatures {

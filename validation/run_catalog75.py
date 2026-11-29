@@ -23,10 +23,10 @@ for f in inputs:
 OUT.mkdir(parents=True, exist_ok=True)
 classes = OUT / "classes"
 classes.mkdir(exist_ok=True)
-source = ROOT / "app" / "src" / "main" / "java" / "io" / "github" / "mifitness" / "bandspoof"
-names = ["ModelPolicy", "JsBundlePatcher", "DownloadOnlyJsPatcher", "DialCachePatcher", "DecryptedJsPatcher", "DownloadRequestModelPatcher", "RequestCallsitePatcher", "DialCatalogPatcher", "CatalogReadTrace", "BundleFilePatcher", "AssetBundlePath"]
+source = ROOT / "app" / "src" / "main" / "java" / "io" / "github" / "dian_sen" / "bandspoof"
+names = ["ModelPolicy", "JsBundlePatcher", "DownloadOnlyJsPatcher", "DialCachePatcher", "DecryptedJsPatcher", "DownloadRequestModelPatcher", "RequestCallsitePatcher", "DialCatalogPatcher", "CatalogReadTrace", "BundleFilePatcher", "AssetBundlePath", "AdaptiveCapabilityProfile"]
 compiled_production = [source / (name + ".java") for name in names]
-production = compiled_production + [source / "CatalogHook.java", source / "CatalogRequestHooks.java"]
+production = compiled_production + [source / name for name in ("CatalogHook.java", "CatalogRequestHooks.java", "ConfigContract.java", "NativeGuardContract.java", "NativeCatalogHooks.java", "NativeSignatures.java")]
 commands = []
 report = dict(passed=False, javaOnly=a.java_only, inputs=[dict(path=str(f), sha256=hashlib.sha256(f.read_bytes()).hexdigest(), bytes=f.stat().st_size) for f in inputs], production=[dict(path=str(f.relative_to(ROOT)), sha256=hashlib.sha256(f.read_bytes()).hexdigest()) for f in production], commands=commands)
 result_path = BASE / "catalog75" / "results.json"
@@ -48,10 +48,15 @@ if not a.java_only:
     for f in sorted(OUT.glob("*-after.js")): run([a.node, "--check", f])
     run([a.node, BASE / "catalog75_behavior.cjs", OUT, inputs[3]])
     report["node"] = json.loads((OUT / "node-results.json").read_text(encoding="utf-8"))
-report["runtimeWiring"] = dict(catalogHookV361="wire == ConfigContract.WireProfile.V361" in (source / "CatalogHook.java").read_text(encoding="utf-8"), forwardedToBundlePatcher="new BundleFilePatcher(context, catalogFor361)" in (source / "CatalogRequestHooks.java").read_text(encoding="utf-8"), legacyInstallDefaultsFalse="install(context, loader, policy, engine, false);" in (source / "CatalogRequestHooks.java").read_text(encoding="utf-8"))
+hook_source = (source / "CatalogHook.java").read_text(encoding="utf-8")
+request_source = (source / "CatalogRequestHooks.java").read_text(encoding="utf-8")
+guard_source = (source / "DownloadOnlyGuard.java").read_text(encoding="utf-8")
+# Source sanity only. Native contract, exception and partial-registration behavior
+# are executed by the JVM unit tests; this runner executes the complete JS outputs.
+report["runtimeWiring"] = dict(versionMetadataOnly="ConfigContract.catalogProbeEnabled(info.versionName, info.versionCode)" in hook_source, noVersionReturn="if (wire == null)" not in hook_source, completeGuardStillMandatory="if (!DownloadOnlyGuard.install(context, loader, engine)) return;" in hook_source, guardUsesStructuralDetection="NativeGuardContract.detect(loader)" in guard_source, forwardedToBundlePatcher="new BundleFilePatcher(context, catalogFor361)" in request_source, directInstallProbesCapabilities="install(context, loader, policy, engine, true);" in request_source)
 if not all(report["runtimeWiring"].values()):
     save()
-    raise SystemExit("runtime V361 source wiring check failed")
+    raise SystemExit("runtime adaptive source sanity check failed")
 report["productionUnchanged"] = all(hashlib.sha256((ROOT / p["path"]).read_bytes()).hexdigest() == p["sha256"] for p in report["production"])
 save()
 if not report["productionUnchanged"]: raise SystemExit("production changed during verification; rerun against a stable revision")

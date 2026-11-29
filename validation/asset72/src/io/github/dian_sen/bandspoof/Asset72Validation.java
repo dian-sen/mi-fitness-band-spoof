@@ -200,7 +200,7 @@ public final class Asset72Validation {
     }
     private static void factoryUnknownSha() throws Throwable {
         BusinessDiagnostics.simulatedReady = true; JSBundleLoader.reset();
-        byte[] unknown = common.original.clone(); unknown[unknown.length / 2] ^= 1;
+        byte[] unknown = common.original.clone(); unknown[0] ^= 1; // Change the reviewed runtime envelope, not an unrelated module.
         TestContext context = context("unknown-trace"); context.assets.add(ASSET_PATH, unknown);
         FakeEngine engine = install(context, CROSS);
         Outcome outcome = engine.invoke(ASSET_METHOD, null, new Object[] {context, ASSET_URL, false});
@@ -208,7 +208,7 @@ public final class Asset72Validation {
         List<String> trace = ModuleLog.lines.stream().filter(line -> line.contains("ASSETTRACE73 #")).toList();
         check("unknown_sha_has_correlated_enter_skip_outcome", trace.size() == 3
                 && trace.get(0).contains(" ENTER source=ASSET")
-                && trace.get(1).contains(" SKIP source=ASSET reason=unknown_sha256")
+                && trace.get(1).contains(" SKIP source=ASSET reason=other")
                 && trace.get(2).contains(" OUTCOME source=ASSET state=NO_REDIRECT")
                 && trace.get(0).split(" ")[1].equals(trace.get(1).split(" ")[1])
                 && trace.get(1).split(" ")[1].equals(trace.get(2).split(" ")[1]), trace);
@@ -316,15 +316,28 @@ public final class Asset72Validation {
         retained(outcome, 0, context.assets, 0, 0);
     }
     private static void integratedLoaders(boolean rejectReact) throws Throwable {
+        integratedLoaders(rejectReact, false);
+    }
+    private static void integratedLoaders(boolean rejectReact, boolean catalogFor361) throws Throwable {
         JSBundleLoader.reset(); BusinessDiagnostics.simulatedReady = true;
         TestContext context = context("cache"); context.assets.add(ASSET_PATH, dial.original);
         Path input = copiedInput(dial, "input");
         FakeEngine engine = new FakeEngine();
         if (rejectReact) engine.reject = method -> method.getDeclaringClass().getName().equals("com.facebook.react.bridge.CatalystInstanceImpl");
-        CatalogRequestHooks.install(context, LOADER, CROSS, engine);
+        String expectedHash = expectedOutputHashes.get(outputKey(dial, CROSS, true));
+        if (catalogFor361) {
+            File baseline = new BundleFilePatcher(context("catalog-file-baseline"), true).patchFile(input.toString(), CROSS);
+            check("enabled_catalog_file_baseline", baseline != null, "Explicit enabled policy has a complete derived baseline");
+            byte[] expectedBytes = Files.readAllBytes(baseline.toPath());
+            check("enabled_catalog_marker", new String(expectedBytes, StandardCharsets.UTF_8).contains(DialCatalogPatcher.MARKER), "Enabled baseline includes the separately behavior-tested catalogue layer");
+            expectedHash = sha(expectedBytes);
+        }
+        CatalogRequestHooks.install(context, LOADER, CROSS, engine, catalogFor361);
         check("independent_hook_registration", engine.callbacks.size() == (rejectReact ? 2 : 3), map("callbacks", engine.callbacks.size(), "attempts", engine.attempts.size()));
         Outcome asset = engine.invoke(ASSET_METHOD, null, new Object[] {context, ASSET_URL, false});
         check("asset_after_survives_other_registration_failure", asset.call.getResult() != asset.originalResult && asset.call.getResult() instanceof JSBundleLoader, "Real CatalogRequestHooks.install installed the asset callback");
+        JSBundleLoader assetReplacement = (JSBundleLoader) asset.valueOrThrow();
+        check("asset_after_complete_final_bytes", assetReplacement.file != null && sha(Files.readAllBytes(Path.of(assetReplacement.file))).equals(expectedHash), "Asset callback preserves complete bytes for the explicit catalog policy");
         Class<?>[] owners = {com.facebook.react.bridge.CatalystInstanceImpl.class, com.facebook.yrn.cxx.bridge.YRNCatalystInstanceImpl.class};
         for (Class<?> owner : owners) {
             Object receiver = owner.getDeclaredConstructor().newInstance();
@@ -338,7 +351,7 @@ public final class Asset72Validation {
             check("file_loader_path_" + owner.getSimpleName(), !actual.equals(input.toString()) == expectedRedirect, map("redirected", !actual.equals(input.toString()), "expected", expectedRedirect));
             check("file_loader_url_sync_" + owner.getSimpleName(), owner.getField("sourceUrl").get(receiver) == url
                     && owner.getField("sync").getBoolean(receiver) && args[1] == url && args[2].equals(true), "Real before callback preserved sourceURL and boolean");
-            if (expectedRedirect) check("file_loader_final_bytes_" + owner.getSimpleName(), sha(Files.readAllBytes(Path.of(actual))).equals(expectedOutputHashes.get(outputKey(dial, CROSS, true))), "Same final bytes as independent file/asset baseline");
+            if (expectedRedirect) check("file_loader_final_bytes_" + owner.getSimpleName(), sha(Files.readAllBytes(Path.of(actual))).equals(expectedHash), "Same final bytes as independent file/asset baseline");
         }
         check("integrated_file_input_unchanged", Arrays.equals(Files.readAllBytes(input), dial.original), map("sha256", sha(Files.readAllBytes(input))));
     }
@@ -460,8 +473,8 @@ public final class Asset72Validation {
         }
         scenario("unsafe-asset-paths", "Exact assets:// scheme and path safety: invalid inputs must open zero streams", Asset72Validation::unsafePaths);
         scenario("safe-asset-paths", "Valid exact paths including the 1024-character boundary are opened verbatim", Asset72Validation::safePaths);
-        byte[] unknown = common.original.clone(); unknown[unknown.length / 2] ^= 1;
-        scenario("unknown-sha", "A one-byte mutation of the full common fixture retains the original factory object", () -> unavailableAsset("Unknown SHA", () -> new ByteArrayInputStream(unknown), 1));
+        byte[] unknown = common.original.clone(); unknown[0] ^= 1; // Change the reviewed runtime envelope, not an unrelated module.
+        scenario("unknown-sha", "A one-byte mutation of the reviewed common runtime envelope retains the original factory object", () -> unavailableAsset("Unknown SHA", () -> new ByteArrayInputStream(unknown), 1));
         scenario("empty-asset", "An empty asset retains the original factory object", () -> unavailableAsset("Zero-byte asset", () -> new ByteArrayInputStream(new byte[0]), 1));
         scenario("exact-8mib-unknown", "Exactly 8 MiB reaches SHA rejection without exceeding the size reader", () -> unavailableAsset("Exactly 8 MiB", () -> new ByteArrayInputStream(new byte[8 * 1024 * 1024]), 1));
         scenario("over-8mib", "8 MiB + 1 is rejected and its stream is closed", () -> unavailableAsset("Over 8 MiB", () -> new ByteArrayInputStream(new byte[8 * 1024 * 1024 + 1]), 1));
@@ -486,6 +499,8 @@ public final class Asset72Validation {
         scenario("all-loader-hook-registration-failures", "RN/YRN/asset registration failures do not escape CatalogRequestHooks.install", () -> registrationFailure(true));
         scenario("integrated-loader-callbacks", "CatalogRequestHooks installs actual RN/YRN before and asset after callbacks", () -> integratedLoaders(false));
         scenario("partial-loader-registration-failure", "A failed RN file-hook registration does not prevent YRN or asset protection", () -> integratedLoaders(true));
+        scenario("integrated-catalog-loader-callbacks", "Explicit catalog policy preserves complete RN/YRN/asset output", () -> integratedLoaders(false, true));
+        scenario("partial-catalog-loader-registration-failure", "Explicit catalog policy retains YRN and asset protection after RN registration failure", () -> integratedLoaders(true, true));
         for (String variant : new String[] {"bad-file-return", "bad-asset-return", "nonstatic-file", "nonstatic-asset", "missing-file", "missing-asset", "absent"}) {
             scenario("factory-contract-" + variant, "A real JVM-incompatible factory contract is rejected before registration", () -> rejectedContract(variant));
         }

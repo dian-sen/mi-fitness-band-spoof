@@ -1,5 +1,16 @@
 # 更新记录
 
+## 0.7.7-adaptive /23 — 2026-11-29（发布已获用户授权）
+
+- 将应用版本名/码从全局适配开关改为诊断信息；未知或失配版本对本身不禁用整个模块。
+- 原生能力按实际完整签名核验；未知 SHA 脚本需顶层有效 Metro 注册集合、全局唯一模块 ID、canonical/safe integer 数值 ID/依赖、已审阅外层 runtime envelope、完整 factory/id/deps 逐字节指纹、精确锚点和原子组。未知外层或不确定语法保留原 loader，生产入口无短锚点回退。
+- 新增未知 SHA 模板为三份 COMMON 与四份 DIAL，能力覆盖各不相同；3.59.1 COMMON 仅保留 LEGACY_COMMON 全文 SHA 旧目录路径，不在新增模板/七份矩阵中。跨型 DIAL 的下载保护与基础缓存整体提交，可选组失败保留已保护字节；同型允许独立观察。
+- 全部 18 项保护仍须完整注册并提交后才开启伪装；不放宽安装/传输边界。
+- 已知精确版本对 3.59.1/359001、3.59.2/359002 保持旧 DIAL catalog=false 行为，其他版本（含 unknown）允许脚本独立检测。
+- 保留 Modern API 102、paid/trial、did、license/sign、原授权结果和真实设备身份；永久使用 io.github.dian_sen.bandspoof。
+- 当前构建、测试及产物证据见 [VERIFICATION-0.7.7.md](VERIFICATION-0.7.7.md)；不沿用历史通过数。本版验证仅离线，未操作手机或执行目标应用线上业务。
+- 修正文档发布状态：0.7.6 已实际发布且 LSPosed 官网收录成功；0.7.7 的发布流程已获用户授权，tag 为 `23-0.7.7-adaptive`，实际状态以[发布记录](docs/PUBLISHING.md)链接的 GitHub 与 LSPosed 分发 Release 页面为准；沿用既有收录，无需重新申请。此前 3.59.1/3.59.2/3.61.0 用户反馈不等于本版实机验证。
+
 ## 0.7.6-owner-package /22
 
 - 为满足 LSPosed 自动命名空间要求，将模块 applicationId/namespace 迁移为 io.github.dian_sen.bandspoof。

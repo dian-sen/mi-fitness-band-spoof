@@ -177,6 +177,26 @@ public class DecryptedJsPatcherTest {
         assertFalse(logger.contains("/__mi_fitness_biz67__/"));
     }
 
+    @Test public void requestLoggerHasNoExtraSeparatorWithoutDirectives() {
+        String logger = RequestCallsitePatcher.loggerForTests();
+        for (String source : new String[]{"var value=1;", "/*header*/var value=1;",
+                "//header\nvar value=1;", "\ufeffvar value=1;", "'not a directive'(arg);"}) {
+            assertEquals(logger + source, DecryptedJsPatcher.addLoggerKeepingDirectives(source, logger, false));
+            assertEquals("\n" + logger + source, DecryptedJsPatcher.addLoggerKeepingDirectives(source, logger));
+        }
+    }
+
+    @Test public void requestLoggerKeepsDirectiveAndAsiSeparators() {
+        String logger = RequestCallsitePatcher.loggerForTests();
+        for (String source : new String[]{"'use strict';var value=1;",
+                "/*header*/'custom';\n\"use strict\";var value=1;",
+                "'use strict'\nvar value=1;", "\"tag\" //comment\n\"use strict\"\nvar value=1;",
+                "'use strict'"}) {
+            assertEquals(DecryptedJsPatcher.addLoggerKeepingDirectives(source, logger),
+                    DecryptedJsPatcher.addLoggerKeepingDirectives(source, logger, false));
+        }
+    }
+
     @Test public void loggerIsInsertedAfterOriginalDirectivePrologue() {
         String prefix = "/*original*/ 'custom';\n\"use strict\";";
         String source = prefix + "\nvar value=1;";

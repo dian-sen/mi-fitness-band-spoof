@@ -130,9 +130,10 @@ final class DecryptedJsPatcher {
     static String patch(String original, String alreadyPatched, String originalDigest) {
         if (original == null || alreadyPatched == null
                 || original.length() > MAX_ORIGINAL_CHARACTERS) return alreadyPatched;
-        Plan plan = planForDigest(originalDigest);
-        if (plan == null || !originalDigest.equals(sha256(original))
-                || alreadyPatched.contains(MARKER)) return alreadyPatched;
+        String planDigest = AdaptiveCapabilityProfile.resolve(original, originalDigest,
+                AdaptiveCapabilityProfile.Capability.DECRYPTED_OBSERVER);
+        Plan plan = planForDigest(planDigest);
+        if (plan == null || alreadyPatched.contains(MARKER)) return alreadyPatched;
         if (!uniqueNonOverlapping(original, plan.required)) return alreadyPatched;
         String transformed = applyExactGroup(alreadyPatched, plan.required, plan.replacements);
         return transformed == null ? alreadyPatched
@@ -141,6 +142,12 @@ final class DecryptedJsPatcher {
 
     static boolean supportsDigest(String originalDigest) {
         return planForDigest(originalDigest) != null;
+    }
+
+    static boolean hasAdaptiveContract(String source) {
+        if (source == null || source.length() > MAX_ORIGINAL_CHARACTERS) return false;
+        for (Plan plan : PLANS) if (uniqueNonOverlapping(source, plan.required)) return true;
+        return false;
     }
 
     /** Defensive evidence copies for focused JVM fixtures; patch() owns the SHA gate. */
@@ -160,6 +167,14 @@ final class DecryptedJsPatcher {
     static String loggerSourceForTests() { return LOGGER; }
 
     static String addLoggerKeepingDirectives(String source) {
+        return addLoggerKeepingDirectives(source, LOGGER);
+    }
+
+    static String addLoggerKeepingDirectives(String source, String logger) {
+        return addLoggerKeepingDirectives(source, logger, true);
+    }
+
+    static String addLoggerKeepingDirectives(String source, String logger, boolean legacyLeadingNewline) {
         int cursor = 0, end = 0;
         while (true) {
             int start = skipTrivia(source, cursor);
@@ -187,7 +202,8 @@ final class DecryptedJsPatcher {
             }
             break;
         }
-        return source.substring(0, end) + "\n" + LOGGER + source.substring(end);
+        return source.substring(0, end) + (end > 0 || legacyLeadingNewline ? "\n" : "")
+                + logger + source.substring(end);
     }
 
     private static int skipTrivia(String source, int start) {

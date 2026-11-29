@@ -90,7 +90,9 @@ final class DownloadOnlyJsPatcher {
     static String patch(String original, ModelPolicy policy) {
         if (original == null || policy == null || !policy.enabled
                 || original.length() > MAX_CHARACTERS || original.contains(MARKER)) return null;
-        Plan plan = planForDigest(sha256(original));
+        String digest = sha256(original);
+        Plan plan = planForDigest(digest);
+        if (plan == null) plan = planForAdaptive(original, digest);
         if (plan == null) return null;
         String patched = applyExactGroup(original, plan.replacements);
         return patched == null ? null : patched + "\n/*" + MARKER + "*/\n";
@@ -98,6 +100,17 @@ final class DownloadOnlyJsPatcher {
 
     static boolean supportsDigest(String digest) {
         return planForDigest(digest) != null;
+    }
+
+    /** Full-scope evidence for a source whose outer bundle SHA is not in the legacy table. */
+    static boolean supportsSource(String source, String digest) {
+        if (source == null || digest == null || source.length() > MAX_CHARACTERS
+                || !digest.equals(sha256(source))) return false;
+        return planForDigest(digest) != null || planForAdaptive(source, digest) != null;
+    }
+
+    static boolean hasAdaptiveContract(String source) {
+        return source != null && planForAdaptive(source, sha256(source)) != null;
     }
 
     /** Read-only evidence copy, also used by small JVM fixtures without third-party bundles. */
@@ -144,8 +157,14 @@ final class DownloadOnlyJsPatcher {
     }
 
     private static Plan planForDigest(String digest) {
+        if (digest == null) return null;
         for (Plan plan : PLANS) if (plan.digest.equals(digest)) return plan;
         return null;
+    }
+
+    private static Plan planForAdaptive(String source, String digest) {
+        return planForDigest(AdaptiveCapabilityProfile.resolve(source, digest,
+                AdaptiveCapabilityProfile.Capability.DOWNLOAD_ONLY));
     }
 
     private static String sha256(String original) {

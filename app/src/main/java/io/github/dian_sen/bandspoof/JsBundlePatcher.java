@@ -29,11 +29,37 @@ final class JsBundlePatcher {
             "/ops/v1/paidwatchface/tab/all"
     };
 
+    static boolean hasAdaptiveContract(String original) {
+        return original != null && count(original, ANCHOR) == 1
+                && count(original, "AxiosRequest") == 1
+                && count(original, "_.interceptors.request.use(function(t)") == 1
+                && count(original, "encryptParameters") == 1
+                && count(original, "t.watch=\"Watch\"") == 1;
+    }
+
+    static boolean supportsSource(String original, String digest) {
+        return AdaptiveCapabilityProfile.resolve(original, digest,
+                AdaptiveCapabilityProfile.Capability.COMMON_CATALOG) != null;
+    }
+
+    private static int count(String source, String needle) {
+        int count = 0;
+        for (int at = 0; (at = source.indexOf(needle, at)) >= 0; at += needle.length()) count++;
+        return count;
+    }
+
     private JsBundlePatcher() {}
 
     /** Null means keep the original bundle; no fuzzy matching or broad replacements. */
+    /** Production entry: either exact legacy SHA or an exact complete Axios Metro registration. */
+    static String patch(String original, String digest, ModelPolicy policy) {
+        if (AdaptiveCapabilityProfile.resolve(original, digest,
+                AdaptiveCapabilityProfile.Capability.COMMON_CATALOG) == null) return null;
+        return patch(original, policy);
+    }
+
     static String patch(String original, ModelPolicy policy) {
-        if (original == null || !policy.spoofModel || original.contains(MARKER)
+        if (original == null || policy == null || !policy.spoofModel || original.contains(MARKER)
                 || !original.contains("AxiosRequest")
                 || !original.contains("_.interceptors.request.use(function(t)")
                 || !original.contains("encryptParameters")

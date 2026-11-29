@@ -30,20 +30,22 @@ var __mi_fitness_req74__=function(req,stage,route,payload,response,source,target
     static String patch(String original, String protectedSource, String digest, ModelPolicy policy) {
         if (original == null || protectedSource == null || policy == null || !policy.enabled
                 || original.length() > LIMIT || protectedSource.length() > LIMIT
-                || original.contains(MARKER) || protectedSource.contains(MARKER) || !supportsDigest(digest)) return protectedSource;
+                || original.contains(MARKER) || protectedSource.contains(MARKER)) return protectedSource;
         try {
-            byte[] hash = MessageDigest.getInstance("SHA-256").digest(original.getBytes(StandardCharsets.UTF_8));
-            StringBuilder hex = new StringBuilder(64);
-            for (byte b : hash) hex.append(Character.forDigit((b >>> 4) & 15,16)).append(Character.forDigit(b & 15,16));
-            if (!digest.contentEquals(hex)) return protectedSource;
-            String[][] pairs = replacementsForDigest(digest,policy);
+            String planDigest = AdaptiveCapabilityProfile.resolve(original, digest,
+                    AdaptiveCapabilityProfile.Capability.REQUEST_OBSERVER);
+            if (planDigest == null) return protectedSource;
+            String[][] pairs = replacementsForDigest(planDigest,policy);
             for (String[] pair : pairs) {
                 int at = original.indexOf(pair[0]);
                 if (at < 0 || original.indexOf(pair[0],at+1) >= 0) return protectedSource;
             }
             String patched = DownloadOnlyJsPatcher.applyExactGroup(protectedSource,pairs);
-            // All three admitted originals have no top-level directive prologue (full-fixture verified).
-            return patched == null ? protectedSource : LOGGER + patched + "\n/*" + MARKER + "*/\n";
+            if (patched == null) return protectedSource;
+            // Preserve known bytes and every directive in an unknown but reviewed Metro wrapper.
+            String observed = supportsDigest(digest) ? LOGGER + patched
+                    : DecryptedJsPatcher.addLoggerKeepingDirectives(patched, LOGGER, false);
+            return observed + "\n/*" + MARKER + "*/\n";
         } catch (Exception ignored) { return protectedSource; }
     }
 

@@ -88,6 +88,22 @@ function __mi_fitness_catalog75__(payload,route){
 }
 """;
 
+    static boolean hasAdaptiveContract(String source) {
+        if (source == null || source.length() > LIMIT) return false;
+        int at = source.indexOf(INJECT);
+        if (at < 0 || source.indexOf(INJECT, at + 1) >= 0) return false;
+        int start = source.lastIndexOf('\n', at) + 1, end = source.indexOf('\n', at);
+        if (end < 0) end = source.length();
+        String module = source.substring(start, end);
+        int bodyEnd = module.lastIndexOf("},\"di-");
+        if (bodyEnd < 0) return false;
+        try {
+            if (!API_BODY_SHA.equals(sha256(module.substring(0, bodyEnd + 1)))) return false;
+            for (Call call : CALLS) if (count(module, call.text(false)) != call.count) return false;
+            return true;
+        } catch (Exception ignored) { return false; }
+    }
+
     static boolean supportsDigest(String digest) {
         return "c9e15cb4bff283f3fd0da5ecda2593adeb8c1cd259bd6afff28f2d064405a153".equals(digest)
                 || "3c9d66da69a54db03a6d54a9b335a7a49b6543dac75ec3e0e3d7afde4019cf96".equals(digest)
@@ -97,12 +113,13 @@ function __mi_fitness_catalog75__(payload,route){
     /** Rejects preserve the already-protected object, including every original outcome and guard. */
     static String patch(String original, String protectedSource, String digest, ModelPolicy policy, boolean for361) {
         if (!for361 || original == null || protectedSource == null || policy == null || !policy.spoofModel
-                || original.length() > LIMIT || protectedSource.length() > LIMIT || !supportsDigest(digest)
+                || original.length() > LIMIT || protectedSource.length() > LIMIT
                 || original.contains(MARKER) || protectedSource.contains(MARKER)
                 || !protectedSource.contains(DownloadOnlyJsPatcher.MARKER)
                 || !protectedSource.contains(DialCachePatcher.MARKER)) return protectedSource;
         try {
-            if (!digest.equals(sha256(original))) return protectedSource;
+            if (AdaptiveCapabilityProfile.resolve(original, digest,
+                    AdaptiveCapabilityProfile.Capability.DIAL_CATALOG) == null) return protectedSource;
             int at = original.indexOf(INJECT);
             if (at < 0 || original.indexOf(INJECT, at + 1) >= 0) return protectedSource;
             int start = original.lastIndexOf('\n', at) + 1;

@@ -8,8 +8,15 @@ final class DialCachePatcher {
     private static final String GET_TABS = "p.Storage.getValue(\"DIAL_TABS\")";
     private static final String SET_TABS = "p.Storage.setValue(\"DIAL_TABS\",";
 
+    /** Production entry: verify the original scopes before touching an already-protected copy. */
+    static String patch(String original, String protectedSource, String digest, ModelPolicy policy) {
+        if (AdaptiveCapabilityProfile.resolve(original, digest,
+                AdaptiveCapabilityProfile.Capability.CACHE_ISOLATION) == null) return null;
+        return patch(protectedSource, policy);
+    }
+
     static String patch(String original, ModelPolicy policy) {
-        if (original == null || !policy.spoofModel || original.contains(MARKER)
+        if (original == null || policy == null || !policy.spoofModel || original.contains(MARKER)
                 || count(original, STATS) != 1 || count(original, FEED) != 1
                 || count(original, GET_TABS) != 1 || count(original, SET_TABS) != 2) return null;
         // Distinct source/target pairs get separate caches; the genuine device's cache is preserved.
@@ -26,6 +33,11 @@ final class DialCachePatcher {
                         + ")+\"" + suffix + "\"}")
                 .replace(GET_TABS, "p.Storage.getValue(" + tabsKey + ")")
                 .replace(SET_TABS, "p.Storage.setValue(" + tabsKey + ",");
+    }
+
+    static boolean hasAdaptiveContract(String original) {
+        return original != null && count(original, STATS) == 1 && count(original, FEED) == 1
+                && count(original, GET_TABS) == 1 && count(original, SET_TABS) == 2;
     }
 
     private static int count(String text, String needle) {

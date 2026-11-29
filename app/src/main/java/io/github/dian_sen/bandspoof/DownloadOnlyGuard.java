@@ -2,10 +2,7 @@ package io.github.dian_sen.bandspoof;
 
 import android.content.Context;
 import java.io.File;
-import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 /** All verified write/preparation gates must be installed before catalogue spoofing can start. */
 final class DownloadOnlyGuard {
@@ -13,18 +10,22 @@ final class DownloadOnlyGuard {
     private final AtomicBoolean active = new AtomicBoolean();
     private final FaceEditContext faceEditing = new FaceEditContext();
     private final HookEngine engine;
-    private final Contract contract;
+    private final NativeGuardContract contract;
     private final DownloadOnlyResources resources;
     private final ReactDownloadObserver downloads;
 
-    private DownloadOnlyGuard(Context context, ClassLoader loader, ConfigContract.WireProfile wire,
-                              HookEngine engine) throws Exception {
-        if (wire == null) throw new IllegalArgumentException("No verified wire profile");
+    private DownloadOnlyGuard(Context context, ClassLoader loader, HookEngine engine) throws Exception {
         if (engine == null) throw new IllegalArgumentException("No hook engine");
         this.engine = engine;
         try { DiagnosticTrace.INSTANCE.guardPhase(DiagnosticTrace.GuardPhase.CONTRACT); }
         catch (Throwable ignored) {}
-        contract = new Contract(loader, wire);
+        NativeGuardContract.Detection detected = NativeGuardContract.detect(loader);
+        if (detected.contract == null) {
+            throw new NoSuchMethodException("No unique complete protection contract; matches="
+                    + detected.matches + " probeError=" + detected.error);
+        }
+        contract = detected.contract;
+        CatalogHook.log("Protection contract verified from signatures: " + contract.wire);
         try { DiagnosticTrace.INSTANCE.guardPhase(DiagnosticTrace.GuardPhase.RESOURCES); }
         catch (Throwable ignored) {}
         resources = new DownloadOnlyResources(context);
@@ -38,15 +39,14 @@ final class DownloadOnlyGuard {
         }
     }
 
-    static boolean install(Context context, ClassLoader loader, ConfigContract.WireProfile wire,
-                           HookEngine engine) {
+    static boolean install(Context context, ClassLoader loader, HookEngine engine) {
         DownloadOnlyGuard guard = null;
         try (HookRegistration registration = new HookRegistration()) {
-            guard = new DownloadOnlyGuard(context, loader, wire, engine);
+            guard = new DownloadOnlyGuard(context, loader, engine);
             try { DiagnosticTrace.INSTANCE.guardPhase(DiagnosticTrace.GuardPhase.REGISTRATION); }
             catch (Throwable ignored) {}
             guard.register(registration);
-            registration.commit();
+            registration.commit(NativeGuardContract.REGISTRATIONS);
             guard.active.set(true);
             try {
                 DiagnosticTrace.INSTANCE.guardPhase(DiagnosticTrace.GuardPhase.ACTIVE);
@@ -252,109 +252,5 @@ final class DownloadOnlyGuard {
         void run(HookCall param) throws Throwable;
     }
 
-    /** Resolve the complete contract before installing ANY hook; unknown signatures fail closed. */
-    private static final class Contract {
-        final Method sendFile, callPacket, callRaw, parsePacket;
-        final Field packetType, packetId, deviceManager;
-        final Method currentDevice, getDid, fileFinish, packetError;
-        final Method huamiLocal, huamiIpc, huamiCaller, huamiRn, huamiStop, sdkStop, reactCallback;
-        final Method preBle, preHm, installBle, installHm, prepared, pushFinish;
-        final Method pathBase, pathV2, deleteCache, editImages, editFont;
-        final Object unit;
 
-        Contract(ClassLoader loader, ConfigContract.WireProfile wire) throws ReflectiveOperationException {
-            Class<?> contact = load(loader, "com.xiaomi.fitness.device.contact.DeviceContactImpl");
-            Class<?> sync = load(loader, "com.xiaomi.fitness.device.contact.export.SyncStateListener");
-            Class<?> onSync = load(loader, "com.xiaomi.fitness.device.contact.export.OnSyncCallback");
-            Class<?> packet = load(loader, wire.packetClass);
-            packetType = field(packet, "e", int.class);
-            packetId = field(packet, "f", int.class);
-            parsePacket = expected(packet.getDeclaredMethod(wire.parser, byte[].class), packet);
-            if (!Modifier.isStatic(parsePacket.getModifiers())) {
-                throw new IllegalStateException("Packet parser is not static");
-            }
-            sendFile = hook(contact, int.class, "sendFile", String.class, int.class, int.class,
-                    String.class, int.class, sync, int.class);
-            callPacket = hook(contact, int.class, "call", String.class, packet, boolean.class, onSync, int.class);
-            callRaw = hook(contact, int.class, "call", String.class, int.class, byte[].class,
-                    boolean.class, onSync, int.class);
-            fileFinish = expected(sync.getMethod("onFinish", String.class, int.class), void.class);
-            packetError = expected(onSync.getMethod("onError", String.class, int.class, int.class), void.class);
-            Class<?> manager = load(loader, "com.xiaomi.fitness.device.manager.DeviceManager");
-            Class<?> model = load(loader, "com.xiaomi.fitness.device.manager.DeviceModel");
-            Class<?> wearableManager = load(loader,
-                    "com.xiaomi.fitness.device.manager.export.WearableDeviceManager");
-            if (!manager.isAssignableFrom(wearableManager)) {
-                throw new IllegalStateException("Unexpected device-manager inheritance");
-            }
-            deviceManager = field(contact, "mWearableDeviceManager", wearableManager);
-            currentDevice = expected(manager.getMethod("getCurrentDeviceModel"), model);
-            getDid = expected(model.getMethod("getDid"), String.class);
-            Class<?> huami = load(loader, "com.xiaomi.wearable.hm.b0");
-            huamiStop = expected(huami.getMethod("onStop", int.class), void.class);
-            huamiLocal = hook(load(loader, "com.xiaomi.wearable.HuamiApiImpl"), void.class,
-                    "syncSkin", String.class, huami);
-            huamiIpc = hook(load(loader, "com.xiaomi.wearable.hm.m$a$a"), void.class,
-                    "syncSkin", String.class, huami);
-            Class<?> sdk = load(loader, "com.xiaomi.hm.health.bt.sdk.ISyncSkinCallback");
-            sdkStop = expected(sdk.getMethod("onStop", int.class), void.class);
-            huamiCaller = hook(load(loader, "com.xiaomi.fit.device.huami.HuaMiApiCallerImpl"),
-                    void.class, "syncSkin", String.class, sdk);
-            Class<?> callback = load(loader, "com.facebook.react.bridge.Callback");
-            reactCallback = expected(callback.getMethod("invoke", Object[].class), void.class);
-            huamiRn = hook(load(loader, "com.xiaomi.wearable.yrn.modules.bluetooth.YRNHMBluetoothModule"),
-                    void.class, "installWatchFace", String.class, callback);
-            Class<?> function3 = load(loader, "kotlin.jvm.functions.Function3");
-            prepared = expected(function3.getMethod("invoke", Object.class, Object.class, Object.class),
-                    Object.class);
-            Class<?> push = load(loader, "com.xiaomi.fitness.watch.face.install.FaceInstallPushCallback");
-            pushFinish = expected(push.getMethod("onFinish", boolean.class, int.class), void.class);
-            Class<?> ble = load(loader, "com.xiaomi.fitness.watch.face.install.FaceInstallBleImpl");
-            Class<?> hm = load(loader, "com.xiaomi.fitness.watch.face.install.FaceInstallHuamiImpl");
-            Class<?>[] preparation = {String.class, String.class, long.class, long.class, boolean.class,
-                    String.class, String.class, Integer.class, function3};
-            preBle = hook(ble, void.class, "preInstall", preparation);
-            preHm = hook(hm, void.class, "preInstall", preparation);
-            installBle = hook(ble, void.class, "doInstall", String.class, String.class, Integer.class, push);
-            installHm = hook(hm, void.class, "doInstall", String.class, String.class, Integer.class, push);
-            Class<?> base = load(loader, "com.xiaomi.fitness.watch.face.install.FaceInstallBaseImpl");
-            pathBase = hook(base, File.class, "getFilePath", String.class, String.class);
-            pathV2 = hook(load(loader, "com.xiaomi.fitness.watch.face.install.FaceInstallBleV2Impl"),
-                    File.class, "getFilePath", String.class, String.class);
-            deleteCache = hook(base, Object.class, "deleteBinFile", String.class, String.class,
-                    load(loader, "kotlin.coroutines.Continuation"));
-            Class<?> edit = load(loader, "com.xiaomi.fitness.watch.face.viewmodel.FaceEditViewModel");
-            editImages = hook(edit, void.class, "sendImgToDevice", String.class, List.class, List.class,
-                    String.class, int.class, Integer[].class);
-            editFont = hook(edit, void.class, "transferFontFile", File.class, int.class);
-            unit = load(loader, "kotlin.Unit").getField("INSTANCE").get(null);
-            if (unit == null) throw new IllegalStateException("No target Kotlin Unit");
-        }
-
-        private static Class<?> load(ClassLoader loader, String name) throws ClassNotFoundException {
-            return Class.forName(name, false, loader);
-        }
-
-        private static Method hook(Class<?> owner, Class<?> result, String name, Class<?>... arguments)
-                throws NoSuchMethodException {
-            Method method = expected(owner.getDeclaredMethod(name, arguments), result);
-            if (Modifier.isAbstract(method.getModifiers()) || Modifier.isNative(method.getModifiers())) {
-                throw new IllegalStateException("Required guard has no verified Java body");
-            }
-            return method;
-        }
-
-        private static Method expected(Method method, Class<?> result) {
-            if (method.getReturnType() != result) throw new IllegalStateException("Unexpected guard signature");
-            method.setAccessible(true);
-            return method;
-        }
-
-        private static Field field(Class<?> owner, String name, Class<?> type) throws NoSuchFieldException {
-            Field field = owner.getDeclaredField(name);
-            if (field.getType() != type) throw new IllegalStateException("Unexpected guard field");
-            field.setAccessible(true);
-            return field;
-        }
-    }
 }

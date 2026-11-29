@@ -14,6 +14,11 @@ final class HookRegistration implements AutoCloseable {
         undo.add(unhook);
     }
 
+    void commit(int expected) {
+        if (undo.size() != expected) throw new IllegalStateException("Incomplete registration boundary");
+        commit();
+    }
+
     void commit() {
         if (closed) throw new IllegalStateException("Registration closed");
         committed = true;

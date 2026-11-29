@@ -1,9 +1,16 @@
 # 验证说明
 
-## 0.7.6-owner-package 当前验证
+## 0.7.7-adaptive 当前验证
+
+- applicationId/namespace 永久为 io.github.dian_sen.bandspoof；versionCode 23；minSdk 26；targetSdk 29；compileSdk 37；Modern libxposed API 102。
+- 本版将版本号总开关改为实际能力探测。原生安装保护仍要求唯一、完整的 18 项契约并全部注册提交；可选原生读取、RN/YRN 和 asset 入口分别检测。未知版本号本身不拒绝；无法确认的结构保持原应用行为。
+- 本次运行结果、准确计数、签名与归档校验以仓库根目录 [0.7.7 验证报告](../VERIFICATION-0.7.7.md) 为准。下面的 0.7.6/0.7.5 数字均是历史证据，不是本版测试计数。
+- 3.59.1/3.59.2/3.61.0 的成功反馈来自用户对先前版本的实测；本版验证仅离线，未操作手机或执行目标应用线上业务；本版发布已获用户授权，实际状态以[发布记录](PUBLISHING.md)链接的 GitHub 与既有 LSPosed 分发 Release 页面为准。发布不等于设备实测，不保证任意未来版本兼容。
+
+## 0.7.6-owner-package 历史验证
 
 - applicationId/namespace: io.github.dian_sen.bandspoof；versionCode 22；minSdk 26；targetSdk 29；compileSdk 37。
-- 本次只迁移包身份，既有 Hook 实现沿用用户确认成功的 0.7.5；新包是独立安装，设置不自动迁移。
+- 0.7.6 当时只迁移包身份，既有 Hook 实现沿用用户确认成功的 0.7.5；该次旧包到新包是独立安装，设置不自动迁移。0.7.7 与 0.7.6 保持同包同证。
 - 使用 JDK 21、Gradle Wrapper 9.4.1 与 Android SDK 37 执行 :app:testDebugUnitTest :app:assembleDebug --console=plain，45/45 Gradle tasks 成功；JVM 测试 30 组/223 项，失败、错误、跳过均为 0。
 - 发行 APK 经既有证书签名，SHA-256 为 4bf29ed4f92356d7433ad38f8afe04c9e45b2c6c054ff5d53437fd886a83f9d8；v2/v3 签名有效，16 KiB 对齐检查通过。APK/源码归档校验见仓库根目录 [0.7.6 验证报告](../VERIFICATION-0.7.6.md)。
 - 新包具有 Modern libxposed API 102 元数据，作用域为 com.mi.health；没有 Legacy API93 元数据或内嵌框架 API。

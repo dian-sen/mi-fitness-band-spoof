@@ -169,11 +169,11 @@ internal fun SettingsScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Column(Modifier.widthIn(max = PageWidth).fillMaxWidth().padding(horizontal = PageGutter)) {
-                        SectionTitle("诊断测试版 · ${BuildConfig.VERSION_NAME}")
+                        SectionTitle("自适配测试版 · ${BuildConfig.VERSION_NAME}")
                         Card(Modifier.fillMaxWidth(), insideMargin = PaddingValues(16.dp)) {
-                            Text("仅用于定位问题，不代表已经修复", style = COUITheme.textStyles.bodyM)
+                            Text("按能力检测兼容性", style = COUITheme.textStyles.bodyM)
                             SupportText(
-                                text = "本版追加已解密业务码、是否有下载配置及失败阶段观察；不记录链接、账号、型号值、签名或正文。无需抓包证书，选一个跨机型表盘复现一次即可。请勿清除健康数据或解除安装阻断。",
+                                text = "新版本号不会单独停用模块；各入口须通过签名或完整脚本指纹核验，安装保护完整就绪后才启用伪装。不保证任意未来版本兼容。诊断不记录链接、账号、型号值、签名或正文。请勿清除健康数据或解除安装阻断。",
                                 modifier = Modifier.padding(top = 7.dp),
                             )
                         }
@@ -266,7 +266,7 @@ internal fun SettingsScreen(
                                 style = COUITheme.textStyles.bodyM,
                             )
                             SupportText(
-                                text = "需要 Android 8.1 及以上、真正支持 Modern API 102 的 LSPosed 框架及远程配置服务。保存确认后须强制停止并重开小米运动健康；配置标记不是实际保护成功证明。未知版本或脚本会跳过，目录与试用仍受原有地区、固件、设备能力和授权规则约束。",
+                                text = "需要 Android 8.1 及以上、真正支持 Modern API 102 的 LSPosed 框架及远程配置服务。保存确认后须强制停止并重开小米运动健康；配置标记不是实际保护成功证明。按入口能力独立核验，无法确认的能力会跳过；目录与试用仍受原有地区、固件、设备能力和授权规则约束。",
                                 modifier = Modifier.padding(top = 5.dp),
                             )
                             HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))

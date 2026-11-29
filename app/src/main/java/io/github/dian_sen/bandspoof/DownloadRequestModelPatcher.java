@@ -32,14 +32,17 @@ final class DownloadRequestModelPatcher {
         if (original == null || alreadyPatched == null || policy == null || !policy.spoofModel
                 || original.length() > MAX_CHARACTERS || alreadyPatched.length() > MAX_CHARACTERS
                 || original.contains(MARKER) || alreadyPatched.contains(MARKER)) return alreadyPatched;
-        Plan plan = find(originalDigest);
-        if (plan == null || !originalDigest.equals(sha256(original))) return alreadyPatched;
+        String planDigest = AdaptiveCapabilityProfile.resolve(original, originalDigest,
+                AdaptiveCapabilityProfile.Capability.REQUEST_MODEL);
+        Plan plan = find(planDigest);
+        if (plan == null || !alreadyPatched.contains(DownloadOnlyJsPatcher.MARKER)
+                || !alreadyPatched.contains(DialCachePatcher.MARKER)) return alreadyPatched;
         for (String anchor : plan.anchors) {
             int at = original.indexOf(anchor);
             if (at < 0 || original.indexOf(anchor, at + 1) >= 0) return alreadyPatched;
         }
         String result = DownloadOnlyJsPatcher.applyExactGroup(alreadyPatched,
-                replacementsForDigest(originalDigest, policy));
+                replacementsForDigest(planDigest, policy));
         return result == null ? alreadyPatched : result + "\n/*" + MARKER + "*/\n";
     }
 

@@ -3,21 +3,16 @@ package io.github.dian_sen.bandspoof;
 import android.content.Context;
 import java.io.File;
 import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
 
 /** Preserves asset sourceURL/sync flag while routing only verified derived scripts to a file loader. */
 final class AssetBundleHooks {
     static void install(ClassLoader loader, BundleFilePatcher patcher, ModelPolicy policy, HookEngine engine) {
         try {
             Class<?> owner = Class.forName("com.facebook.react.bridge.JSBundleLoader", false, loader);
-            Method asset = owner.getDeclaredMethod("createAssetLoader", Context.class, String.class, boolean.class);
-            Method file = owner.getDeclaredMethod("createFileLoader", String.class, String.class, boolean.class);
-            if (!Modifier.isStatic(asset.getModifiers()) || !Modifier.isStatic(file.getModifiers())
-                    || asset.getReturnType() != owner || file.getReturnType() != owner) {
-                throw new NoSuchMethodException("Unexpected bundle factory contract");
-            }
-            asset.setAccessible(true);
-            file.setAccessible(true);
+            Method asset = NativeSignatures.staticHook(owner, owner, "createAssetLoader",
+                    Context.class, String.class, boolean.class);
+            Method file = NativeSignatures.staticHook(owner, owner, "createFileLoader",
+                    String.class, String.class, boolean.class);
             engine.hook(asset, new HookCallback() {
                 @Override protected void afterHookedMethod(HookCall call) {
                     AssetFactoryTrace.Call trace = null;

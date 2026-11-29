@@ -31,6 +31,7 @@ REAL_SOURCES = [
     "HookCall.java", "HookCallback.java", "HookEngine.java", "ModelPolicy.java", "DownloadOnlyJsPatcher.java",
     "DialCachePatcher.java", "JsBundlePatcher.java", "DecryptedJsPatcher.java", "DownloadRequestModelPatcher.java",
     "NativeCatalogModels.java", "HookRegistration.java", "RequestCallsitePatcher.java", "DialCatalogPatcher.java",
+    "AdaptiveCapabilityProfile.java", "NativeSignatures.java", "NativeCatalogHooks.java",
 ]
 
 def sha(path: Path) -> str:

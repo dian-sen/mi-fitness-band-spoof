@@ -31,8 +31,9 @@ final class DiagnosticTrace {
         emit(Event.ENTRY, "targetMain=" + mainProcess + " moduleApi=" + moduleApi);
     }
 
-    void version(int code, boolean supported) {
-        emit(Event.VERSION, "versionCode=" + code + " supported=" + supported);
+    void version(int code, boolean knownVersion) {
+        emit(Event.VERSION, "versionCode=" + code + " knownVersion=" + knownVersion
+                + " compatibility=CAPABILITY_PROBE");
     }
 
     void configuration(RemoteConfigSnapshot snapshot) {

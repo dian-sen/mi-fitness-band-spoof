@@ -87,17 +87,17 @@ final class ReactDownloadObserver {
         }
     }
 
-    private static Method concrete(Method method) {
+    static Method concrete(Method method) throws NoSuchMethodException {
         required(method, void.class);
-        if (Modifier.isAbstract(method.getModifiers()) || Modifier.isNative(method.getModifiers())) {
-            throw new IllegalStateException("RNFS method has no verified Java body");
+        if (Modifier.isAbstract(method.getModifiers()) || Modifier.isNative(method.getModifiers())
+                || method.isBridge() || method.isSynthetic()) {
+            throw new NoSuchMethodException("RNFS method has no verified Java body");
         }
         method.setAccessible(true);
         return method;
     }
 
-    private static Method required(Method method, Class<?> result) {
-        if (method.getReturnType() != result) throw new IllegalStateException("Unexpected RNFS signature");
-        return method;
+    static Method required(Method method, Class<?> result) throws NoSuchMethodException {
+        return NativeSignatures.instance(method, result);
     }
 }

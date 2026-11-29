@@ -62,7 +62,7 @@ final class BundleFilePatcher {
     }
 
     synchronized File patchFile(String sourcePath, ModelPolicy policy) throws Exception {
-        if (!policy.enabled || sourcePath == null) return null;
+        if (policy == null || !policy.enabled || sourcePath == null) return null;
         File source = new File(sourcePath);
         if (!"index.android.bundle".equals(source.getName())) return skip("unexpected_basename");
         if (!source.isFile()) return skip("source_unavailable");
@@ -82,30 +82,43 @@ final class BundleFilePatcher {
     private File patchBytes(byte[] bytes, ModelPolicy policy) throws Exception {
         if (bytes.length == 0 || bytes.length > MAX_BYTES) return skip("size_out_of_bounds");
         String sourceDigest = sha256(bytes);
-        boolean dial = DownloadOnlyJsPatcher.supportsDigest(sourceDigest);
-        if (!HASH_359001.equals(sourceDigest) && !HASH_359002.equals(sourceDigest)
-                && !HASH_COMMON_11_273_2.equals(sourceDigest)
-                && !HASH_COMMON_11_302_31.equals(sourceDigest) && !dial) return skip("unknown_sha256=" + sourceDigest);
         String original = StandardCharsets.UTF_8.newDecoder()
                 .onMalformedInput(CodingErrorAction.REPORT)
                 .onUnmappableCharacter(CodingErrorAction.REPORT)
                 .decode(ByteBuffer.wrap(bytes)).toString();
+        AdaptiveCapabilityProfile profile = AdaptiveCapabilityProfile.inspect(original, sourceDigest);
+        boolean dial = profile.has(AdaptiveCapabilityProfile.Capability.DOWNLOAD_ONLY);
+        if (!dial && !profile.has(AdaptiveCapabilityProfile.Capability.COMMON_CATALOG)
+                && !profile.has(AdaptiveCapabilityProfile.Capability.DECRYPTED_OBSERVER))
+            return skip("capabilities_rejected_sha256=" + sourceDigest);
+        boolean dialSpoofReady = false;
         String patched;
         if (dial) {
             String downloadOnly = DownloadOnlyJsPatcher.patch(original, policy);
             if (downloadOnly == null) return skip("download_only_group_rejected");
-            // A same-model configuration intentionally leaves real catalog cache keys intact.
-            // For spoofing, cache isolation is still an all-or-nothing requirement.
-            patched = policy.spoofModel ? DialCachePatcher.patch(downloadOnly, policy) : downloadOnly;
+            // Cross-model mode is atomic: cache isolation is required before redirecting,
+            // otherwise the original bundle remains entirely untouched. Same-model mode
+            // retains only the independently verified download-only protection.
+            patched = downloadOnly;
+            if (policy.spoofModel) {
+                if (!profile.has(AdaptiveCapabilityProfile.Capability.CACHE_ISOLATION)) {
+                    return skip("cache_isolation_scope_rejected");
+                }
+                String isolated = DialCachePatcher.patch(original, downloadOnly, sourceDigest, policy);
+                if (isolated == null) return skip("cache_isolation_group_rejected");
+                patched = isolated;
+                dialSpoofReady = true;
+            }
         } else {
-            patched = JsBundlePatcher.patch(original, policy);
+            patched = JsBundlePatcher.patch(original, sourceDigest, policy);
             // Same-model mode keeps catalog arguments intact while allowing an independent observer.
-            if (patched == null && !policy.spoofModel && BusinessDiagnostics.ready()) patched = original;
+            if (patched == null && !policy.spoofModel && BusinessDiagnostics.ready()
+                    && profile.has(AdaptiveCapabilityProfile.Capability.DECRYPTED_OBSERVER)) patched = original;
         }
         if (patched == null) return skip("anchor_or_markers_rejected");
-        if (dial && policy.spoofModel) {
+        if (dial && policy.spoofModel && dialSpoofReady) {
             String modelState = "UNSUPPORTED_SHA";
-            if (DownloadRequestModelPatcher.supportsDigest(sourceDigest)) {
+            if (profile.has(AdaptiveCapabilityProfile.Capability.REQUEST_MODEL)) {
                 modelState = "ANCHORS_REJECTED";
                 try {
                     String selected = DownloadRequestModelPatcher.patch(original, patched, sourceDigest, policy);
@@ -127,7 +140,7 @@ final class BundleFilePatcher {
         String observerState = "RECEIVER_UNAVAILABLE";
         if (BusinessDiagnostics.ready()) {
             observerState = "UNSUPPORTED_SHA";
-            if (DecryptedJsPatcher.supportsDigest(sourceDigest)) {
+            if (profile.has(AdaptiveCapabilityProfile.Capability.DECRYPTED_OBSERVER)) {
                 observerState = "ANCHORS_REJECTED";
                 try {
                     String observed = DecryptedJsPatcher.patch(original, patched, sourceDigest);
@@ -151,7 +164,7 @@ final class BundleFilePatcher {
         }
         if (dial && BusinessDiagnostics.ready()) {
             String state = "UNSUPPORTED_SHA";
-            if (RequestCallsitePatcher.supportsDigest(sourceDigest)) {
+            if (profile.has(AdaptiveCapabilityProfile.Capability.REQUEST_OBSERVER)) {
                 state = "ANCHORS_REJECTED";
                 try {
                     String traced = RequestCallsitePatcher.patch(original, patched, sourceDigest, policy);
@@ -163,9 +176,9 @@ final class BundleFilePatcher {
                 catch (Throwable ignored) { /* Retain every existing protection and original outcome. */ }
             }
         }
-        if (dial && policy.spoofModel && catalogFor361) {
+        if (dial && policy.spoofModel && dialSpoofReady && catalogFor361) {
             String state = "UNSUPPORTED_SHA";
-            if (DialCatalogPatcher.supportsDigest(sourceDigest)) {
+            if (profile.has(AdaptiveCapabilityProfile.Capability.DIAL_CATALOG)) {
                 state = "ANCHORS_REJECTED";
                 try {
                     String selected = DialCatalogPatcher.patch(original, patched, sourceDigest, policy, true);
@@ -177,6 +190,9 @@ final class BundleFilePatcher {
                 catch (Throwable ignored) { /* Optional reporting never removes mandatory protection. */ }
             }
         }
+        // An independent optional observer may refuse its group after original fallback.
+        // In that case leave the loader on its original bytes instead of creating a no-op copy.
+        if (patched.equals(original)) return skip("no_capability_applied");
         byte[] output = patched.getBytes(StandardCharsets.UTF_8);
         String outputDigest = sha256(output);
         // Key by final bytes, including policy and download-only patch revision; not input SHA.

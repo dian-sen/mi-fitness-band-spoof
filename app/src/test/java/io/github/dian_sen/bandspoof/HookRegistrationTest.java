@@ -45,4 +45,23 @@ public final class HookRegistrationTest {
         assertThrows(IllegalStateException.class, registration::commit);
         assertThrows(IllegalStateException.class, () -> registration.add(() -> {}));
     }
+    @Test public void exactlyEighteenAreRequiredBeforeProtectionCommit() {
+        for (int count = 0; count <= 19; count++) {
+            final int registrations = count;
+            List<Integer> removed = new ArrayList<>();
+            try (HookRegistration registration = new HookRegistration()) {
+                for (int i = 0; i < registrations; i++) {
+                    final int index = i;
+                    registration.add(() -> removed.add(index));
+                }
+                if (count == 18) registration.commit(NativeGuardContract.REGISTRATIONS);
+                else assertThrows(IllegalStateException.class,
+                        () -> registration.commit(NativeGuardContract.REGISTRATIONS));
+            }
+            assertEquals(count == 18 ? 0 : count, removed.size());
+            for (int i = 0; i < removed.size(); i++)
+                assertEquals(count - i - 1, (int) removed.get(i));
+        }
+    }
 }
+

@@ -25,7 +25,7 @@ def run(args):
  (BASE/"request74/run74-results.json").write_text(json.dumps(dict(commands=commands),ensure_ascii=False,indent=2),encoding="utf-8")
  if q.returncode:raise SystemExit(q.stdout+q.stderr)
  if q.stdout:print(q.stdout[-4000:])
-names=["ModelPolicy","JsBundlePatcher","DownloadOnlyJsPatcher","DialCachePatcher","DecryptedJsPatcher","DownloadRequestModelPatcher","RequestCallsitePatcher"]
+names=["ModelPolicy","JsBundlePatcher","DownloadOnlyJsPatcher","DialCachePatcher","DecryptedJsPatcher","DownloadRequestModelPatcher","RequestCallsitePatcher","AdaptiveCapabilityProfile"]
 run([J/("javac"+exe),"-encoding","UTF-8","-d",C,*[P/(x+".java") for x in names],BASE/"RequestFixture74.java"])
 run([J/("java"+exe),"-cp",C,"io.github.dian_sen.bandspoof.RequestFixture74",O,a.builtin359002.resolve(),a.hot359002.resolve(),a.builtin361000.resolve()])
 for f in sorted(O.glob("*-traced.js")):run([a.node,"--check",f])
