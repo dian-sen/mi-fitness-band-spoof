@@ -8,7 +8,7 @@
 
 [下载最新版 APK 与完整源码](https://github.com/dian-sen/mi-fitness-band-spoof/releases/latest) · [项目仓库](https://github.com/dian-sen/mi-fitness-band-spoof) · [反馈问题](https://github.com/dian-sen/mi-fitness-band-spoof/issues)
 
-LSPosed 目录收录单独办理，以官方申请及条目状态为准；可先从本项目 Release 下载。
+LSPosed [人工申诉 #2845](https://github.com/Xposed-Modules-Repo/submission/issues/2845)已提交，正在等待官方审核，尚未收录。GitHub Release 已可下载；详见[发布状态](docs/PUBLICATION_STATUS.md)。
 
 ## 功能和环境
 

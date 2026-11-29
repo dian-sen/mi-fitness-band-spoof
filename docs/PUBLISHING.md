@@ -2,6 +2,8 @@
 
 当前版本0.7.5-dialcatalog，versionCode 21，包名io.github.mifitness.bandspoof。用户已授权按“项目GitHub源码与发行资源 → LSPosed目录”顺序发布。此文是流程，只有真实远端结果才记为完成。
 
+**实际进度（2026-11-29）：** [0.7.5 Release](https://github.com/dian-sen/mi-fitness-band-spoof/releases/tag/21-0.7.5-dialcatalog)已公开，5个附件已匿名下载并核对SHA-256；[人工申诉 #2845](https://github.com/Xposed-Modules-Repo/submission/issues/2845)已提交，尚未获批或收录。详见[发布状态](PUBLICATION_STATUS.md)。
+
 ## 项目GitHub仓库
 
 1. 确认owner/repo、默认分支和实际写入身份；若已有仓库，先读取分支及文件差异，保留无关内容，不强推覆盖。

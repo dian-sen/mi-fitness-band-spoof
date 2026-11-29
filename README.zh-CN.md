@@ -10,5 +10,6 @@
 - [适配计划](docs/ADAPTATION_PLAN.md)
 - [验证说明](docs/VALIDATION.md)
 - [更新记录](CHANGELOG.md)
+- [GitHub发行与LSPosed审核状态](docs/PUBLICATION_STATUS.md)
 
 带旧版本号的诊断和验证文档描述的是研发当时状态，当前状态以以上入口为准。

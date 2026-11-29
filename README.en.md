@@ -8,7 +8,7 @@ A Modern LSPosed module that selects a watch-face catalog model, preserves origi
 
 [Download APK and full source](https://github.com/dian-sen/mi-fitness-band-spoof/releases/latest) · [Repository](https://github.com/dian-sen/mi-fitness-band-spoof) · [Issues](https://github.com/dian-sen/mi-fitness-band-spoof/issues)
 
-The LSPosed directory submission is a separate process; its official issue/listing determines that status. Downloads are available from this project’s GitHub Release.
+The GitHub Release is published and all five assets passed anonymous download and SHA-256 verification. [LSPosed appeal #2845](https://github.com/Xposed-Modules-Repo/submission/issues/2845) is awaiting human review; the module is not yet listed. See [publication status](docs/PUBLICATION_STATUS.md).
 
 ## Requirements
 
