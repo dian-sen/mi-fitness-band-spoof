@@ -1,0 +1,1 @@
+package com.rnfs; public class RNFSManager {public void downloadFile(com.facebook.react.bridge.ReadableMap map,com.facebook.react.bridge.Promise promise){} public void unlink(String path,com.facebook.react.bridge.Promise promise){} }

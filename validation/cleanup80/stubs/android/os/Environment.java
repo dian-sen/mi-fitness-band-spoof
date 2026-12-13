@@ -1,0 +1,1 @@
+package android.os; public final class Environment { public static final String DIRECTORY_DOWNLOADS="Download"; public static java.io.File downloads; public static java.io.File getExternalStoragePublicDirectory(String type){return downloads;} }

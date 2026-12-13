@@ -162,6 +162,10 @@ final class BundleFilePatcher {
                 // Reporting failure cannot change an already protected bundle.
             }
         }
+        try {
+            // Independent COMMON3.62-only diagnostics; refusal retains the protected reference.
+            patched = CommonRequestPatcher.patch(original, patched, sourceDigest, policy);
+        } catch (Throwable ignored) { /* Optional metadata never removes an existing protection. */ }
         if (dial && BusinessDiagnostics.ready()) {
             String state = "UNSUPPORTED_SHA";
             if (profile.has(AdaptiveCapabilityProfile.Capability.REQUEST_OBSERVER)) {

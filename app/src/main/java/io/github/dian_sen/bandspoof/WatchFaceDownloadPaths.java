@@ -37,6 +37,12 @@ final class WatchFaceDownloadPaths {
         return false;
     }
 
+    /** A candidate from the inspected DIAL controller contract, never deletion authority by itself. */
+    File extractionCandidate(String archive) {
+        if (!contains(archive) || !archive.endsWith(".zip")) return null;
+        return new File(archive.substring(0, archive.length() - 4));
+    }
+
     static boolean completed(int statusCode, double bytesWritten) {
         return statusCode >= 200 && statusCode < 300
                 && Double.isFinite(bytesWritten) && bytesWritten > 0

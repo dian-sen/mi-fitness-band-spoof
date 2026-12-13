@@ -18,5 +18,6 @@ __pycache__/
 *.pem
 signing*.properties
 validation/**/*results.json
+validation/**/report.json
 validation/**/*.jsonl
 validation/**/*.log

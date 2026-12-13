@@ -1,0 +1,1 @@
+package android.provider; public final class MediaStore { public static final class Downloads { public static final android.net.Uri EXTERNAL_CONTENT_URI=new android.net.Uri("downloads"); } public static final class MediaColumns { public static final String _ID="id",DISPLAY_NAME="name",RELATIVE_PATH="path",IS_PENDING="pending",MIME_TYPE="mime"; } }

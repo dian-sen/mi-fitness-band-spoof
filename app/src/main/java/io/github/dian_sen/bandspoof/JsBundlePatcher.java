@@ -1,8 +1,9 @@
 package io.github.dian_sen.bandspoof;
 
-/** Exact, pre-encryption Axios catalog substitution for inspected common bundles only. */
+/** Exact, pre-encryption Axios model selection for inspected COMMON contracts only. */
 final class JsBundlePatcher {
     static final String ANCHOR = "C=null!==(n=_.data)&&void 0!==n?n:_.params,S=";
+    static final String ANCHOR_362 = "S=null!==(n=T.data)&&void 0!==n?n:T.params,D=";
     static final String MARKER = "__MI_FITNESS_CATALOG_DETAIL_V2__";
     static final String[] CATALOG_ROUTES = {
             "/ops/v1/mall/watchface/detail",
@@ -53,8 +54,23 @@ final class JsBundlePatcher {
     /** Null means keep the original bundle; no fuzzy matching or broad replacements. */
     /** Production entry: either exact legacy SHA or an exact complete Axios Metro registration. */
     static String patch(String original, String digest, ModelPolicy policy) {
-        if (AdaptiveCapabilityProfile.resolve(original, digest,
-                AdaptiveCapabilityProfile.Capability.COMMON_CATALOG) == null) return null;
+        String plan = AdaptiveCapabilityProfile.resolve(original, digest,
+                AdaptiveCapabilityProfile.Capability.COMMON_CATALOG);
+        if (plan == null) return null;
+        if (AdaptiveCapabilityProfile.COMMON_362.equals(plan)) {
+            if (policy == null || !policy.spoofModel || original.contains(MARKER)
+                    || count(original, ANCHOR_362) != 1) return null;
+            int start = original.indexOf(ANCHOR_362);
+            String selection = expression(policy, "S", "T");
+            // Paid download selection requires the stricter five-module COMMON API contract.
+            // Unknown DIAL scripts remain rejected by their existing independent gates.
+            if (CommonDownloadModelPatcher.supportsSource(original, digest))
+                selection += ",S=" + CommonDownloadModelPatcher.expression(policy, "S", "T");
+            String replacement = ANCHOR_362.substring(0, ANCHOR_362.length() - 2)
+                    + "S=" + selection + ",D=";
+            return original.substring(0, start) + replacement
+                    + original.substring(start + ANCHOR_362.length());
+        }
         return patch(original, policy);
     }
 
@@ -72,7 +88,9 @@ final class JsBundlePatcher {
                 + original.substring(start + ANCHOR.length());
     }
 
-    static String expression(ModelPolicy policy) {
+    static String expression(ModelPolicy policy) { return expression(policy, "C", "_"); }
+
+    private static String expression(ModelPolicy policy, String payload, String request) {
         StringBuilder routes = new StringBuilder("[");
         for (int i = 0; i < CATALOG_ROUTES.length; i++) {
             if (i != 0) routes.append(',');
@@ -80,18 +98,18 @@ final class JsBundlePatcher {
         }
         routes.append(']');
         // ModelPolicy accepts no quotes, slashes, backslashes or other JS syntax.
-        return "/*" + MARKER + "*/(C&&typeof C==='object'&&!Array.isArray(C)"
-                + "&&Object.prototype.hasOwnProperty.call(C,'model')"
-                + "&&C.model===\"" + policy.sourceModel + "\""
-                + "&&_.options&&_.options.hostType==='Watch'"
-                + "&&(_.method==='get'||_.method==='post'||_.method==='GET'||_.method==='POST')"
-                + "&&" + routes + ".indexOf(_.url)!==-1"
+        return "/*" + MARKER + "*/(" + payload + "&&typeof " + payload + "==='object'&&!Array.isArray(" + payload + ")"
+                + "&&Object.prototype.hasOwnProperty.call(" + payload + ",'model')"
+                + "&&" + payload + ".model===\"" + policy.sourceModel + "\""
+                + "&&" + request + ".options&&" + request + ".options.hostType==='Watch'"
+                + "&&(" + request + ".method==='get'||" + request + ".method==='post'||" + request + ".method==='GET'||" + request + ".method==='POST')"
+                + "&&" + routes + ".indexOf(" + request + ".url)!==-1"
                 + "&&(['/ops/v1/mall/watchface/detail','/ops/v1/mall/v4/watchface/detail',"
-                + "'/ops/v1/mall/v4/watchface/extend/info'].indexOf(_.url)===-1"
-                + "||_.method==='get'||_.method==='GET')"
+                + "'/ops/v1/mall/v4/watchface/extend/info'].indexOf(" + request + ".url)===-1"
+                + "||" + request + ".method==='get'||" + request + ".method==='GET')"
                 + "?(function(payload,path){var out=Object.assign({},payload,{model:\""
                 + policy.targetModel + "\"});try{if(typeof nativeLoggingHook==='function'){"
                 + "nativeLoggingHook('MiFitnessCatalogModel: JS catalog model replaced: '+path,1);"
-                + "}}catch(ignored){}return out;})(C,_.url):C)";
+                + "}}catch(ignored){}return out;})(" + payload + "," + request + ".url):" + payload + ")";
     }
 }

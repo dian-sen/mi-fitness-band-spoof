@@ -1,5 +1,36 @@
 # 更新记录
 
+## 0.7.11-export /27（源码更新，APK 本地交付）
+
+- 修复表盘资源偶发未导出：RNFS 成功下载不再因清理资格失败而跳过归档；同一路径的后续成功下载可导出最新内容，缓存 ZIP 仅在原解压成功后导出。
+- 公共导出失败时保留已验证的私有副本。待处理标记写入成功后，重启目标应用可补导出，每次最多 16 份。恢复不会删除原应用缓存或再次请求下载。
+- 清理与归档解耦：只有本次新建 ZIP／解压目录、完整导出读回与发布确认、原解压成功、精确 blocked 路径或 prepare 包唯一关联且清单哈希一致时才删除；历史、并发、失败、身份不明和无对应业务事件一律保留，历史文件租约不被提前释放。
+- 兼容目录创建时间退化为修改时间的文件系统。身份或内容核验失败时保留原件。
+- 未特殊处理 band11，保留所有配置机型的通用逻辑、真实设备身份、授权签名、付费／试用结果和原响应；未知 cc62 脚本继续拒绝。
+- 本版通过 295 项 Gradle 单测、112 项资源测试、163 个原生保护场景及 782 个机型请求场景。详见[验证记录与复测步骤](VERIFICATION-0.7.11.md)。尚未真机复测。
+
+## 0.7.10-download-cleanup /26（本地交付，未发布）
+
+- 修复已审 COMMON 3.62 paid 下载链路的通用 model 同步：在原 data ?? params 选择之后、原转换和加密之前，只对满足精确契约的 SOURCE 顶层 model 同步为配置 TARGET，不特判 band11，不改变原 payload/config、trial 布尔值与类型、paid/trial 资格、授权、license/sign、did、真实身份或原返回码。
+- 日志对照：PID14500 跨型 11 次 paid SOURCE（8 TRUE、3 FALSE）均 -8，而详情已 TARGET；PID17758 同型 TRUE/FALSE 各一次 code0 且有 downloadInfo，后续 FILE HTTP200 与 BLOCKED call 是文件响应和安装阻断，不是网络下载失败。不据此认定 -8 的唯一原因或宣称已解决。
+- 成功导出后的清理仅涉及本次新 zip 与新解压目录：关闭写入后读回核验、公共发布状态确认（MediaStore pending=0 并复查）、原解压成功及精确唯一资源关联缺一不可。失败、历史、并发和不确定对象保留；公共导出和私有备份保留。
+- 未知 cc62 脚本继续拒绝，完整原生契约、脚本能力门控及全部 18 项保护不放宽；永久包名与 Modern API 102 保持。
+- 历史离线结果和签名信息见 [0.7.10 验证记录](VERIFICATION-0.7.10.md)。
+- 新增[日志诊断与四项真机复测](<LOG-DIAGNOSIS80.md>)：跨型、同型、导出失败、历史/并发。只收集脱敏事件元数据，不索要 did、license 或原始 payload，不将私日志放入源码包。
+
+## 0.7.9-362-chain /25（历史本地诊断交付）
+
+- 在已审 COMMON362 加密前与原解析后增加 COMMONREQ79 有界只读 REQUEST/RETURN/ERROR 观测，用 localId 关联 modelClass、trial 类别、原 code 和结果存在位；该版不改变 paid 下载 model 规则，不承诺解决 -8。见[历史诊断](<LOG-DIAGNOSIS79.md>)。
+
+## 0.7.8-362-compat /24（3.62.0 本地适配交付）
+
+- 基于已在项目与 LSPosed 分发 Release 实际发布的 0.7.7-adaptive；本次只交付本地适配，不自动外发，不重新申请 LSPosed 收录。
+- 目标为用户提供的 3.62.0/362000/com.mi.health APK；静态来源与 SHA-256 见[兼容说明](docs/COMPATIBILITY.md)。
+- 定位 DeviceContactImpl.call 的 packet 契约变更：新 vxu/M，旧 oyt/L、cku/M；本轮按精确完整且唯一的原生契约核验，不按相似类名猜选 parser，全部 18 项安装保护仍为伪装前提。
+- 3.62.0 原生 vxu/M 完整契约与 18 项保护、COMMON common362-axios1243-v1 结构计划分别完成离线核验；DIAL 与既有已审阅在线样本逐字节相同。测试边界和结果见 VERIFICATION-0.7.8.md。
+- 永久保留 io.github.dian_sen.bandspoof、Modern API 102、paid/trial、did、license/sign、真实响应、原授权与真实设备身份边界；未知、缺失、歧义或不完整契约继续 fail closed。
+- 本版实际命令、测试数、构建、证书与产物哈希仅以 [VERIFICATION-0.7.8.md](VERIFICATION-0.7.8.md) 为准，不沿用历史数；不操作设备、不执行目标应用网络业务、不发布。以下历史条目保留原有版本与记录语境。
+
 ## 0.7.7-adaptive /23 — 2026-11-29（发布已获用户授权）
 
 - 将应用版本名/码从全局适配开关改为诊断信息；未知或失配版本对本身不禁用整个模块。

@@ -1,0 +1,1 @@
+package com.facebook.react.bridge; public interface ReadableMap { boolean hasKey(String k);String getString(String k);int getInt(String k);double getDouble(String k); }

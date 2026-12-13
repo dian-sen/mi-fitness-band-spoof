@@ -11,10 +11,10 @@ import time
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent.parent
-NAMES = ["ModelPolicy", "JsBundlePatcher", "DownloadOnlyJsPatcher", "DialCachePatcher",
+NAMES = ["ModelPolicy", "JsBundlePatcher", "CommonDownloadModelPatcher", "DownloadOnlyJsPatcher", "DialCachePatcher",
          "DecryptedJsPatcher", "DownloadRequestModelPatcher", "RequestCallsitePatcher",
          "DialCatalogPatcher", "CatalogReadTrace", "BundleFilePatcher", "AssetBundlePath",
-         "AdaptiveCapabilityProfile"]
+         "AdaptiveCapabilityProfile", "CommonRequestPatcher", "CommonRequestTrace"]
 
 
 def digest(path):

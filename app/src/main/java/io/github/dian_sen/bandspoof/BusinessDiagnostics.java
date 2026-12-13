@@ -10,6 +10,7 @@ public final class BusinessDiagnostics {
     private static final BusinessTrace TRACE = new BusinessTrace(ModuleLog::log);
     private static final RequestCallTrace REQUEST_TRACE = new RequestCallTrace(ModuleLog::log);
     private static final CatalogReadTrace CATALOG_TRACE = new CatalogReadTrace(ModuleLog::log);
+    private static final CommonRequestTrace COMMON_TRACE = new CommonRequestTrace(ModuleLog::log);
     private static ClassLoader installedLoader;
 
     public static synchronized boolean install(ClassLoader loader, HookEngine engine) {
@@ -34,6 +35,7 @@ public final class BusinessDiagnostics {
                                 TRACE.observe(call.args[0]);
                                 REQUEST_TRACE.observe(call.args[0]);
                                 CATALOG_TRACE.observe(call.args[0]);
+                                COMMON_TRACE.observe(call.args[0]);
                             }
                         } catch (Throwable ignored) {
                             // Metadata failure is never permission to disturb a normal RNFS call.

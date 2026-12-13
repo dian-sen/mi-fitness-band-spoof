@@ -48,11 +48,13 @@ final class DownloadOnlyGuard {
             guard.register(registration);
             registration.commit(NativeGuardContract.REGISTRATIONS);
             guard.active.set(true);
+            ResourceCleanupHooks.install(loader, engine, guard.resources);
             try {
                 DiagnosticTrace.INSTANCE.guardPhase(DiagnosticTrace.GuardPhase.ACTIVE);
                 DiagnosticTrace.INSTANCE.guards(true);
             } catch (Throwable ignored) {}
             CatalogHook.log("download-only: 18 verified guards/observers active before spoofing");
+            guard.resources.recoverExports();
             return true;
         } catch (Throwable failure) {
             if (guard != null) {
@@ -85,6 +87,7 @@ final class DownloadOnlyGuard {
             if (!WatchFaceTransferPolicy.blocksPacket(contract.packetType.getInt(packet),
                     contract.packetId.getInt(packet))) return;
             param.setResult(-1);
+            observePreparation(packet, did(param));
             reject(null, contract.packetError, param.args[3], did(param),
                     contract.packetType.getInt(packet), -1);
         });
@@ -92,8 +95,9 @@ final class DownloadOnlyGuard {
             int channel = (Integer) param.args[1];
             if (channel != 101) return;
             boolean block;
+            Object packet = null;
             try {
-                Object packet = contract.parsePacket.invoke(null, (byte[]) param.args[2]);
+                packet = contract.parsePacket.invoke(null, (byte[]) param.args[2]);
                 int type = contract.packetType.getInt(packet);
                 int id = contract.packetId.getInt(packet);
                 block = type <= 0 || id <= 0 || WatchFaceTransferPolicy.blocksPacket(type, id);
@@ -103,6 +107,7 @@ final class DownloadOnlyGuard {
             }
             if (!block) return;
             param.setResult(-1);
+            observePreparation(packet, did(param));
             reject(null, contract.packetError, param.args[4], did(param), channel, -1);
         });
         // Huami has a local SDK implementation AND an IPC proxy (transaction 49).
@@ -191,6 +196,13 @@ final class DownloadOnlyGuard {
                         + failure.getClass().getSimpleName());
             }
         });
+    }
+
+    private void observePreparation(Object packet, String did) {
+        try {
+            PrepareResourceIdentity identity = PrepareResourceIdentity.from(packet);
+            if (identity != null) resources.blockedPreparation(did, identity.faceId, identity.bytes);
+        } catch (Throwable ignored) { /* Cleanup never changes the protection result. */ }
     }
 
     private String did(HookCall param) {

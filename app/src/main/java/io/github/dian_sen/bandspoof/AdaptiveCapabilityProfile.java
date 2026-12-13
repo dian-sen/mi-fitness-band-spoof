@@ -93,7 +93,16 @@ final class AdaptiveCapabilityProfile {
     private static final Scope S36 = new Scope("var D=function(t){return\"dial_market_operation_stats_\"+t},F=function(t){return\"dial_market_watchface_response_sets_\"+t},I=",
             "4e2506a9b8a55be214825344bc31fb2504779d78503700692f191925ae33e35f", 17621, 1);
 
+    // Structural plan key: never an unconditional full-source SHA allowance.
+    static final String COMMON_362 = "common362-axios1243-v1";
+    private static final Scope S37 = new Scope("S=null!==(n=T.data)&&void 0!==n?n:T.params,D=",
+            "1c014902d0c060fae1f5d28795243333c47fd274174e2b8f246d81865a67dd65", 16557, 1);
+    private static final Scope S38 = new Scope("e.getBindDeviceInfo=function(){",
+            "769d623171e218d8822159c1591cc90fd6a9d9d1f894beb3f7bafb9333b914e5", 7636, 1);
+
     private static final Contract[] CONTRACTS = {
+        new Contract(Capability.COMMON_CATALOG, COMMON_362, new Scope[] {S37, S38}),
+        new Contract(Capability.DECRYPTED_OBSERVER, COMMON_362, new Scope[] {S37, S38, S19}),
         new Contract(Capability.DOWNLOAD_ONLY, "3c9d66da69a54db03a6d54a9b335a7a49b6543dac75ec3e0e3d7afde4019cf96",
                 new Scope[] {S0, S1, S2}),
         new Contract(Capability.DOWNLOAD_ONLY, "5df3b5c03cec799ff9d42c789659a2f4e6445828338a70ffb5f5122aa881b622",

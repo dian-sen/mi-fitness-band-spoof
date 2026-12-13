@@ -29,9 +29,10 @@ EXPECTED = {
 REAL_SOURCES = [
     "AssetBundleHooks.java", "AssetBundlePath.java", "AssetFactoryTrace.java", "BundleFilePatcher.java", "CatalogRequestHooks.java",
     "HookCall.java", "HookCallback.java", "HookEngine.java", "ModelPolicy.java", "DownloadOnlyJsPatcher.java",
-    "DialCachePatcher.java", "JsBundlePatcher.java", "DecryptedJsPatcher.java", "DownloadRequestModelPatcher.java",
+    "DialCachePatcher.java", "JsBundlePatcher.java", "CommonDownloadModelPatcher.java", "DecryptedJsPatcher.java", "DownloadRequestModelPatcher.java",
     "NativeCatalogModels.java", "HookRegistration.java", "RequestCallsitePatcher.java", "DialCatalogPatcher.java",
     "AdaptiveCapabilityProfile.java", "NativeSignatures.java", "NativeCatalogHooks.java",
+    "CommonRequestPatcher.java", "CommonRequestTrace.java",
 ]
 
 def sha(path: Path) -> str:
@@ -108,7 +109,7 @@ def main() -> int:
     if execute.returncode:
         print(execute.stdout[-16000:]); print(f"Java exited {execute.returncode}; see {BASE / 'java.stdout.jsonl'}", file=sys.stderr)
         return execute.returncode
-    rows = [json.loads(line) for line in execute.stdout.splitlines() if line.strip()]
+    rows = [json.loads(line) for line in execute.stdout.splitlines() if line.lstrip().startswith("{")]
     summary = next((row for row in reversed(rows) if row.get("kind") == "summary"), None)
     if summary is None:
         print("Java runner emitted no JSON summary", file=sys.stderr); return 3

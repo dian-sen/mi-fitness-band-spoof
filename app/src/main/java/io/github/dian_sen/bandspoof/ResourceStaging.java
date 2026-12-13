@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Hold the original cache while a bounded background snapshot is pending or has failed. */
+/** Hold originals until public export is verified; failed/ambiguous operation leases stay protected. */
 final class ResourceStaging {
     private final int limit;
     private final Map<String, Integer> paths = new HashMap<>();
@@ -41,7 +41,13 @@ final class ResourceStaging {
 
     synchronized boolean blocksCleanup(String path) {
         String key = key(path);
-        return key != null && (overflow || paths.containsKey(key));
+        if (key == null) return false;
+        if (overflow) return true;
+        for (String protectedPath : paths.keySet()) {
+            if (key.equals(protectedPath) || key.startsWith(protectedPath + File.separator)
+                    || protectedPath.startsWith(key + File.separator)) return true;
+        }
+        return false;
     }
 
     private static String key(String path) {

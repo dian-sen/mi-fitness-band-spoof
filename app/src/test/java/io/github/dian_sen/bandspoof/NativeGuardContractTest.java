@@ -23,6 +23,17 @@ public final class NativeGuardContractTest {
         // The 3.61 name L exists with an unrelated signature; it must never be selected.
         public static Object L(String unrelated) { return null; }
     }
+    public static class LatestPacket {
+        public int e, f;
+        public static LatestPacket M(byte[] bytes) { return new LatestPacket(); }
+        public static Object L(String unrelated) { return null; }
+    }
+    public static class LatestContact {
+        public WearableManager mWearableDeviceManager;
+        public int sendFile(String d, int t, int s, String p, int n, Sync c, int i) { return 0; }
+        public int call(String d, LatestPacket p, boolean b, OnSync c, int i) { return 0; }
+        public int call(String d, int t, byte[] p, boolean b, OnSync c, int i) { return 0; }
+    }
     public static class OldContact {
         public WearableManager mWearableDeviceManager;
         public int sendFile(String d, int t, int s, String p, int n, Sync c, int i) { return 0; }
@@ -41,6 +52,7 @@ public final class NativeGuardContractTest {
         public int sendFile(String d, int t, int s, String p, int n, Sync c, int i) { return 0; }
         public int call(String d, NewPacket p, boolean b, OnSync c, int i) { return 0; }
         public int call(String d, OldPacket p, boolean b, OnSync c, int i) { return 0; }
+        public int call(String d, LatestPacket p, boolean b, OnSync c, int i) { return 0; }
         public int call(String d, int t, byte[] p, boolean b, OnSync c, int i) { return 0; }
     }
     public interface Huami { void onStop(int code); }
@@ -71,7 +83,7 @@ public final class NativeGuardContractTest {
         c.put("com.xiaomi.fitness.device.contact.DeviceContactImpl", contact);
         c.put("com.xiaomi.fitness.device.contact.export.SyncStateListener", Sync.class);
         c.put("com.xiaomi.fitness.device.contact.export.OnSyncCallback", OnSync.class);
-        c.put("oyt", OldPacket.class); c.put("cku", NewPacket.class);
+        c.put("oyt", OldPacket.class); c.put("cku", NewPacket.class); c.put("vxu", LatestPacket.class);
         c.put("com.xiaomi.fitness.device.manager.DeviceManager", Manager.class);
         c.put("com.xiaomi.fitness.device.manager.DeviceModel", Model.class);
         c.put("com.xiaomi.fitness.device.manager.export.WearableDeviceManager", WearableManager.class);
@@ -104,7 +116,11 @@ public final class NativeGuardContractTest {
         assertNull(ConfigContract.knownWireProfile("future", 999999));
         NativeGuardContract old = detect(classes(OldContact.class)).contract;
         NativeGuardContract current = detect(classes(NewContact.class)).contract;
-        assertNotNull(old); assertNotNull(current);
+        NativeGuardContract latest = detect(classes(LatestContact.class)).contract;
+        assertNotNull(old); assertNotNull(current); assertNotNull(latest);
+        assertSame(ConfigContract.WireProfile.V362, latest.wire);
+        assertEquals("M", latest.parsePacket.getName());
+        assertSame(LatestPacket.class, latest.packetType.getDeclaringClass());
         assertSame(ConfigContract.WireProfile.V359, old.wire);
         assertSame(ConfigContract.WireProfile.V361, current.wire);
         assertEquals("L", old.parsePacket.getName());
@@ -112,16 +128,24 @@ public final class NativeGuardContractTest {
         assertSame(Unit.INSTANCE, current.unit);
         assertEquals(18, NativeGuardContract.REGISTRATIONS);
     }
-    @Test public void twoCompleteContractsAreAmbiguousAndCannotSelectNewest() {
-        NativeGuardContract.Detection d = detect(classes(BothContact.class));
-        assertEquals(2, d.matches); assertNull(d.contract);
+    @Test public void multipleCompleteContractsAreAmbiguousAndCannotSelectNewest() {
+        Map<String, Class<?>> all = classes(BothContact.class);
+        NativeGuardContract.Detection d = detect(all);
+        assertEquals(3, d.matches); assertNull(d.contract);
+        for (String absent : new String[]{"oyt", "cku", "vxu"}) {
+            Map<String, Class<?>> pair = new HashMap<>(all);
+            pair.remove(absent);
+            d = detect(pair);
+            assertEquals(2, d.matches); assertNull(d.contract);
+        }
     }
     @Test public void missingAnyRequiredTypeRejectsTheCompleteBoundary() {
-        for (Class<?> contact : new Class<?>[]{OldContact.class, NewContact.class}) {
+        for (Class<?> contact : new Class<?>[]{OldContact.class, NewContact.class, LatestContact.class}) {
             Map<String, Class<?>> valid = classes(contact);
             for (String name : valid.keySet()) {
-                if ((contact == OldContact.class && name.equals("cku"))
-                        || (contact == NewContact.class && name.equals("oyt"))) continue;
+                if ((name.equals("oyt") && contact != OldContact.class)
+                        || (name.equals("cku") && contact != NewContact.class)
+                        || (name.equals("vxu") && contact != LatestContact.class)) continue;
                 Map<String, Class<?>> missing = new HashMap<>(valid);
                 missing.remove(name);
                 assertNull("must reject missing " + name, detect(missing).contract);
@@ -133,14 +157,22 @@ public final class NativeGuardContractTest {
         valid.put("com.xiaomi.fitness.watch.face.install.FaceInstallBaseImpl", Object.class);
         assertNull(detect(valid).contract);
     }
-    @Test public void exceptionInAlternateProbeCannotProveUniqueMatch() {
-        Map<String, Class<?>> valid = classes(OldContact.class);
-        NativeGuardContract.Detection d = NativeGuardContract.detect(name -> {
-            if (name.equals("cku")) throw new LinkageError("probe unavailable");
-            Class<?> value = valid.get(name);
-            if (value == null) throw new ClassNotFoundException(name);
-            return value;
-        });
-        assertEquals(1, d.matches); assertTrue(d.error); assertNull(d.contract);
+    @Test public void exceptionInAnyAlternateProbeCannotProveUniqueMatch() {
+        Class<?>[] contacts = {OldContact.class, NewContact.class, LatestContact.class};
+        String[] packets = {"oyt", "cku", "vxu"};
+        for (int selected = 0; selected < contacts.length; selected++) {
+            Map<String, Class<?>> valid = classes(contacts[selected]);
+            for (int alternate = 0; alternate < packets.length; alternate++) {
+                if (alternate == selected) continue;
+                String unavailable = packets[alternate];
+                NativeGuardContract.Detection d = NativeGuardContract.detect(name -> {
+                    if (name.equals(unavailable)) throw new LinkageError("probe unavailable");
+                    Class<?> value = valid.get(name);
+                    if (value == null) throw new ClassNotFoundException(name);
+                    return value;
+                });
+                assertEquals(1, d.matches); assertTrue(d.error); assertNull(d.contract);
+            }
+        }
     }
 }

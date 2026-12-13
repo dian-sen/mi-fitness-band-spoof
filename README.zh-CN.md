@@ -1,20 +1,29 @@
 # 中文资料入口
 
-当前版本为 **0.7.7-adaptive / versionCode 23**，tag 为 `23-0.7.7-adaptive`，永久包名仍为 `io.github.dian_sen.bandspoof`。用户已授权发布；实际公开状态以[发布记录](docs/PUBLISHING.md)链接的 GitHub 与既有 LSPosed 分发 Release 页面为准，授权本身不代表远端已完成。0.7.6 已发布且已在 LSPosed 官网收录，无需重新申请。
+当前本地交付为 **0.7.11-export / versionCode 27**，**未发布**，永久包名为 `io.github.dian_sen.bandspoof`。本轮修复成功下载后的可靠导出、失败恢复与本次文件精确清理，不特判 band11，也不改变真实身份或授权逻辑。构建、295 项 JVM 单测与签名 APK 检查 PASS；没有新增真机验证，不承诺 `-8` 已解决。
 
-从 0.7.6 升级：同包名且使用同一签名证书的 0.7.7 可覆盖安装并保留模块设置；以实际 APK 证书核验为准。更早旧包名的独立安装和设置隔离属于历史迁移问题，见[历史迁移说明](docs/OWNER-PACKAGE-MIGRATION.md)。仍需 Modern libxposed API 102 和远程配置。
+## 导出与恢复
 
-本版按实际能力探测：完整原生契约与脚本证据分别判定。未知 SHA 需核验顶层有效 Metro 注册集合、全局模块 ID 唯一性、数值 ID/依赖的 canonical/safe integer、已审阅外层 runtime envelope 和相关完整 factory/id/deps 指纹、精确锚点及原子组；未知外层或不确定语法保留原 loader，不退回短锚点，能力缺失各自降级；下载保护必须全部注册后才允许相关伪装。未知版本或未知脚本 SHA 既不自动获得支持，也不因版本字符串或全文件 SHA 陌生而直接全局关闭。精确历史组合 3.59.1/359001、3.59.2/359002 关闭 DIAL 目录扩展，其他组合在运行时探测。跨型 DIAL 的下载保护和基础缓存必须整体成功；同型保留保护，可独立观察。新增未知 SHA 模板为三份 COMMON 与四份 DIAL；3.59.1 COMMON 仅保留 LEGACY_COMMON 全文 SHA 旧路径，不属于新增模板或七份矩阵。实测历史不能代替本版真机验证。
+公共目录为 `Download/MiFitness-DownloadOnly/`。写入失败后，已校验并带待处理标记的私有副本可在目标应用重启后补导出。队列满或私有归档失败时保留原件，重启不保证恢复。
 
-- [项目说明](README.md)
-- [安装、配置、保存位置及停用恢复](docs/USAGE.md)
-- [能力检测与历史实测范围](docs/COMPATIBILITY.md)
-- [构建、签名与本地复跑](docs/BUILDING.md)
-- [架构与降级边界](docs/ARCHITECTURE.md)
-- [适配计划](docs/ADAPTATION_PLAN.md)
-- [验证方法](docs/VALIDATION.md)
-- [本版验证记录](VERIFICATION-0.7.7.md)
-- [更新记录](CHANGELOG.md)
-- [发布与 LSPosed 分发状态](docs/PUBLISHING.md)
+## 历史日志与验证范围
 
-付费、试用、真实设备 did、授权、签名与真实身份边界不变，不伪造安装成功。带旧版本号的诊断、验证和迁移文档描述研发当时状态；本版实际执行过的检查以本版验证记录为准。
+- 跨型 PID14500：详情已 TARGET，11 次 paid 请求仍 SOURCE（8 次 trial TRUE、3 次 FALSE），均返回 -8、无 result/downloadInfo。同型 PID17758：TRUE/FALSE 各一次 code=0 且有 downloadInfo，随后 FILE HTTP 200 与 BLOCKED call 是文件响应和安装阻断，不是网络下载失败。这不能证明 model 是 -8 的唯一原因。
+- model 同步仅在完整已审 COMMON 3.62 契约内执行，按来源/目标配置克隆合格 payload 的顶层 model；保留原 `isTrial` 值和类型、paid/trial 资格、授权、license/sign、did、真实身份、原始返回和异常。未知 cc62 脚本仍拒绝，不扩大名单；全部 18 项安装保护不放宽。
+- 仅当成功导出关闭写入并读回核验、公共发布确认（MediaStore `IS_PENDING=0`）、原解压成功及精确唯一资源关联全部成立，才删除本次新 zip 和新解压目录。失败、历史、并发和不确定对象保留；公共导出与私有备份保留。
+- 0.7.11 已通过 295 项 JVM 单测、112 项导出和清理测试、163 个原生保护场景及 782 个机型请求场景。见[本版验证记录](VERIFICATION-0.7.11.md)。
+
+## 使用与文档
+
+仍需 Modern libxposed API 102 和远程配置，作用域为 `com.mi.health` 主进程。来源选择真实机型，目标选择商店机型；同型为仅下载模式。保存远程配置成功后强制停止并重开目标应用。未知或不完整原生签名/脚本能力继续 fail closed，不因陌生版本字符串全局禁用，也不自动支持陌生脚本。
+
+0.7.6 起沿用永久包名；同包升级须证书兼容，旧包名独立安装与设置隔离见[迁移说明](<docs/OWNER-PACKAGE-MIGRATION.md>)。既有 LSPosed 收录继续沿用；历史发布记录不表示本次 /27 已发布。
+
+- [主说明](<README.md>) · [English](<README.en.md>)
+- [0.7.11 真机复测](VERIFICATION-0.7.11.md#附录真机核对要点) · [0.7.10 历史诊断](LOG-DIAGNOSIS80.md)
+- [更新记录](<CHANGELOG.md>)
+- [安装与恢复](<docs/USAGE.md>) · [能力与历史兼容范围](<docs/COMPATIBILITY.md>)
+- [构建与签名](<docs/BUILDING.md>) · [架构](<docs/ARCHITECTURE.md>) · [验证方法](<docs/VALIDATION.md>)
+- [发布与 LSPosed](<docs/PUBLISHING.md>)
+
+复测只需脱敏 PID、localId、modelClass、trial 类别、原 code、下载结果存在位及清理阶段；不索要 did、license/sign、token 或原始 payload。原始私日志不放入源码包。旧版报告仅描述对应历史状态。

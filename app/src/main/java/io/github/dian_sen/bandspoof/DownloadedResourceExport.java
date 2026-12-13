@@ -42,8 +42,11 @@ final class DownloadedResourceExport {
         DownloadedResourceStore publicStore = new DownloadedResourceStore(directory,
                 Collections.singletonList(resource.file.getParentFile()));
         DownloadedResourceStore.Resource published = publicStore.preserve(resource.file.getAbsolutePath());
-        if (!resource.sha256.equals(published.sha256)) {
+        if (published.bytes != resource.bytes || !resource.sha256.equals(published.sha256)) {
             throw new IOException("Published resource failed integrity check");
+        }
+        try (InputStream stored = new FileInputStream(published.file)) {
+            if (!matches(stored, resource)) throw new IOException("Published export failed read-back verification");
         }
     }
 
@@ -51,34 +54,21 @@ final class DownloadedResourceExport {
                                       DownloadedResourceStore.Resource resource) throws IOException {
         Uri collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
         String displayName = resource.file.getName();
-        // Only query our exact content-addressed name in the dedicated download folder.
-        try (Cursor existing = resolver.query(collection,
-                new String[] {MediaStore.MediaColumns._ID},
-                MediaStore.MediaColumns.DISPLAY_NAME + "=? AND "
-                        + MediaStore.MediaColumns.RELATIVE_PATH + "=? AND "
-                        + MediaStore.MediaColumns.IS_PENDING + "=0",
-                new String[] {displayName, RELATIVE_PATH}, null)) {
-            if (existing != null && existing.moveToFirst()) {
-                Uri existingUri = ContentUris.withAppendedId(collection, existing.getLong(0));
-                try (InputStream input = resolver.openInputStream(existingUri)) {
-                    if (input != null && matches(input, resource)) return;
-                }
-                throw new IOException("Existing download differs; refusing to overwrite it");
-            }
-        } catch (RuntimeException failure) {
-            throw new IOException("Cannot inspect owned download entries", failure);
-        }
         ContentValues values = new ContentValues();
         values.put(MediaStore.MediaColumns.DISPLAY_NAME, displayName);
         values.put(MediaStore.MediaColumns.MIME_TYPE,
                 ".zip".equals(resource.extension) ? "application/zip" : "application/octet-stream");
         values.put(MediaStore.MediaColumns.RELATIVE_PATH, RELATIVE_PATH);
         values.put(MediaStore.MediaColumns.IS_PENDING, 1);
-        Uri created;
-        try {
-            created = resolver.insert(collection, values);
-        } catch (RuntimeException failure) {
-            throw new IOException("Cannot create download entry; private copy retained", failure);
+        Uri created = null;
+        // A null result may be transient. Recheck visibility before each retry on the I/O worker.
+        for (int attempt = 0; attempt < 3 && created == null; attempt++) {
+            if (alreadyPublished(resolver, collection, resource)) return;
+            try {
+                created = resolver.insert(collection, values);
+            } catch (RuntimeException failure) {
+                throw new IOException("Cannot create download entry; private copy retained", failure);
+            }
         }
         if (created == null) throw new IOException("Download entry unavailable; private copy retained");
         boolean complete = false;
@@ -103,10 +93,26 @@ final class DownloadedResourceExport {
             if (bytes != resource.bytes || !resource.sha256.equals(hex(digest.digest()))) {
                 throw new IOException("Exported resource failed integrity check");
             }
+            // Provider output is not proof of stored bytes: close the writer before reopening its URI.
+            try (InputStream stored = resolver.openInputStream(created)) {
+                if (stored == null || !matches(stored, resource)) {
+                    throw new IOException("Stored export failed read-back verification");
+                }
+            }
             ContentValues finished = new ContentValues();
             finished.put(MediaStore.MediaColumns.IS_PENDING, 0);
             if (resolver.update(created, finished, null, null) != 1) {
                 throw new IOException("Cannot complete download entry");
+            }
+            try (Cursor published = resolver.query(created,
+                    new String[] {MediaStore.MediaColumns.IS_PENDING}, null, null, null)) {
+                if (published == null || !published.moveToFirst() || published.getLong(0) != 0
+                        || published.moveToNext()) throw new IOException("Published entry state unverified");
+            }
+            try (InputStream published = resolver.openInputStream(created)) {
+                if (published == null || !matches(published, resource)) {
+                    throw new IOException("Published export failed read-back verification");
+                }
             }
             complete = true;
         } catch (RuntimeException failure) {
@@ -120,8 +126,33 @@ final class DownloadedResourceExport {
         }
     }
 
-    private static boolean matches(InputStream input,
-                                   DownloadedResourceStore.Resource resource) throws IOException {
+    private static boolean alreadyPublished(ContentResolver resolver, Uri collection,
+                                            DownloadedResourceStore.Resource resource) throws IOException {
+        String displayName = resource.file.getName();
+        // Only query our exact content-addressed name in the dedicated download folder.
+        try (Cursor existing = resolver.query(collection,
+                new String[] {MediaStore.MediaColumns._ID},
+                MediaStore.MediaColumns.DISPLAY_NAME + "=? AND "
+                        + MediaStore.MediaColumns.RELATIVE_PATH + "=? AND "
+                        + MediaStore.MediaColumns.IS_PENDING + "=0",
+                new String[] {displayName, RELATIVE_PATH}, null)) {
+            if (existing == null) throw new IOException("Download lookup unavailable");
+            if (existing.moveToFirst()) {
+                Uri existingUri = ContentUris.withAppendedId(collection, existing.getLong(0));
+                if (existing.moveToNext()) throw new IOException("Ambiguous public downloads");
+                try (InputStream input = resolver.openInputStream(existingUri)) {
+                    if (input != null && matches(input, resource)) return true;
+                }
+                throw new IOException("Existing download differs; refusing to overwrite it");
+            }
+        } catch (RuntimeException failure) {
+            throw new IOException("Cannot inspect owned download entries", failure);
+        }
+        return false;
+    }
+
+    static boolean matches(InputStream input,
+                           DownloadedResourceStore.Resource resource) throws IOException {
         MessageDigest digest = newDigest();
         long bytes = 0;
         byte[] chunk = new byte[32768];

@@ -15,7 +15,7 @@ import time
 
 BASE = Path(__file__).resolve().parent
 PRODUCTION = BASE.parent.parent / "app/src/main/java/io/github/dian_sen/bandspoof"
-REAL = "ConfigContract NativeSignatures NativeGuardContract DownloadOnlyGuard ReactDownloadObserver ObservedPromise DownloadedResourceStore WatchFaceDownloadPaths FaceEditContext WatchFaceTransferPolicy HookRegistration HookCall HookCallback HookEngine ModelPolicy NativeCatalogModels NativeCatalogHooks CatalogRequestHooks AssetBundleHooks ModuleLog DiagnosticTrace RemoteConfigSnapshot AssetFactoryTrace".split()
+REAL = "ConfigContract NativeSignatures PrepareResourceIdentity NativeGuardContract DownloadOnlyGuard ReactDownloadObserver ObservedPromise DownloadedResourceStore WatchFaceDownloadPaths FaceEditContext WatchFaceTransferPolicy HookRegistration HookCall HookCallback HookEngine ModelPolicy NativeCatalogModels NativeCatalogHooks CatalogRequestHooks AssetBundleHooks ModuleLog DiagnosticTrace RemoteConfigSnapshot AssetFactoryTrace".split()
 
 def source(root: Path, name: str, body: str) -> None:
     path = root / (name.replace(".", "/") + ".java")
@@ -32,7 +32,7 @@ def remap(data: bytes) -> bytes:
         tag = data[offset]; result.append(tag); offset += 1
         if tag == 1:
             length = struct.unpack_from(">H", data, offset)[0]; offset += 2
-            value = data[offset:offset+length].replace(b"wire/oyt", b"oyt").replace(b"wire/cku", b"cku")
+            value = data[offset:offset+length].replace(b"wire/oyt", b"oyt").replace(b"wire/cku", b"cku").replace(b"wire/vxu", b"vxu")
             result.extend(struct.pack(">H", len(value))); result.extend(value); offset += length
         else:
             size = sizes[tag]; result.extend(data[offset:offset+size]); offset += size
@@ -43,7 +43,7 @@ def remap(data: bytes) -> bytes:
 def fixtures(root: Path, packet: str, parser: str) -> None:
     # These are exact target method/field shapes, never replacement production implementations.
     definitions = {
-        "wire." + packet: "public class $CLASS$ { public int e=4,f=4; public static $CLASS$ " + parser + "(byte[] b){return new $CLASS$();} public static Object L(String unrelated){return null;} }",
+        "wire." + packet: "public class $CLASS$ { public int e=4,f=4; public static $CLASS$ " + parser + "(byte[] b){if(b==null || b.length<2)throw new IllegalArgumentException(); $CLASS$ p=new $CLASS$();p.e=b[0];p.f=b[1];return p;} public static Object L(String unrelated){return null;} }",
         "com.xiaomi.fitness.device.contact.export.SyncStateListener": "public interface $CLASS$ { void onFinish(String did,int result); }",
         "com.xiaomi.fitness.device.contact.export.OnSyncCallback": "public interface $CLASS$ { void onError(String did,int type,int code); }",
         "com.xiaomi.fitness.device.manager.DeviceModel": "public interface $CLASS$ { String getDid(); }",
@@ -75,6 +75,13 @@ def fixtures(root: Path, packet: str, parser: str) -> None:
     }
     for suffix in ("Ble", "Huami"):
         definitions["com.xiaomi.fitness.watch.face.install.FaceInstall"+suffix+"Impl"] = "public class $CLASS$ { public void preInstall(String d,String f,long a,long b,boolean c,String e,String g,Integer h,kotlin.jvm.functions.Function3 callback){} public void doInstall(String d,String f,Integer g,FaceInstallPushCallback c){} }"
+    if packet == "ambiguous":
+        definitions.pop("wire.ambiguous")
+        contact = definitions["com.xiaomi.fitness.device.contact.DeviceContactImpl"].replace("wire.ambiguous", "wire.vxu")
+        extra = " public int call(String d,wire.oyt p,boolean b,OnSyncCallback c,int i){return 0;} public int call(String d,wire.cku p,boolean b,OnSyncCallback c,int i){return 0;} "
+        definitions["com.xiaomi.fitness.device.contact.DeviceContactImpl"] = contact[:-1] + extra + "}"
+        for actual, parse in (("oyt", "L"), ("cku", "M"), ("vxu", "M")):
+            definitions["wire."+actual] = "public class $CLASS$ { public int e=4,f=4; public static $CLASS$ "+parse+"(byte[] b){return new $CLASS$();} }"
     for name, body in definitions.items(): source(root, name, body)
 
 def main() -> int:
@@ -96,24 +103,25 @@ def main() -> int:
     initial_hashes=hashes()
     run([str(javac),"-encoding","UTF-8","--release","17","-d",str(common),*map(str,files)],build/"javac-common.log")
     records=[]
-    for packet,method in (("oyt","L"),("cku","M")):
-        fixture=build/packet; src=fixture/"src"; raw=fixture/"raw"; target=fixture/"classes"
+    for packet,method in (("oyt","L"),("cku","M"),("vxu","M"),("ambiguous","M")):
+        # Keep generated source paths below Windows MAX_PATH even for the ambiguity fixture.
+        fixture=build/("amb" if packet=="ambiguous" else packet); src=fixture/"src"; raw=fixture/"raw"; target=fixture/"classes"
         raw.mkdir(parents=True); target.mkdir()
         fixtures(src,packet,method)
         run([str(javac),"-encoding","UTF-8","--release","17","-cp",str(common),"-d",str(raw),*map(str,src.rglob("*.java"))],fixture/"javac.log")
         for path in raw.rglob("*.class"):
             rel=path.relative_to(raw)
-            if str(rel).replace("\\","/") in ("wire/oyt.class","wire/cku.class"): rel=Path(rel.name)
+            if str(rel).replace("\\","/") in ("wire/oyt.class","wire/cku.class","wire/vxu.class"): rel=Path(rel.name)
             out=target/rel; out.parent.mkdir(parents=True,exist_ok=True); out.write_bytes(remap(path.read_bytes()))
         output=run([str(java),"-cp",str(common),"io.github.dian_sen.bandspoof.NativeAdaptiveIntegration",str(target),packet,str(fixture/"storage")],fixture/"test.log")
         for line in output.splitlines():
             if line.startswith("{"): records.append(json.loads(line))
-        print(output,end="")
+        print(output.splitlines()[-1])
     assert hashes()==initial_hashes, "native production or test sources changed during verification"
     cases=[record for record in records if record["scenario"]!="summary"]
     assertions=sum(record["assertions"] for record in cases)
-    result={"passed":True,"profileRuns":2,"scenarios":len(cases),"assertions":assertions,"records":records,"productionSources":REAL,"sourceHashes":initial_hashes,"sourcesStable":True,"fakes":["Android Context/AssetManager","DownloadOnlyResources storage edge (counters)","BundleFilePatcher storage edge (availability only)","target APK classes"],"build":str(build)}
+    result={"passed":True,"profileRuns":3,"ambiguityFixtureRuns":1,"scenarios":len(cases),"assertions":assertions,"records":records,"productionSources":REAL,"sourceHashes":initial_hashes,"sourcesStable":True,"fakes":["Android Context/AssetManager","DownloadOnlyResources storage edge (counters)","BundleFilePatcher storage edge (availability only)","target APK classes"],"build":str(build)}
     (BASE/"native-results.json").write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
-    print(json.dumps({"passed":True,"profileRuns":2,"scenarios":len(cases),"assertions":assertions,"report":str(BASE/"native-results.json")}))
+    print(json.dumps({"passed":True,"profileRuns":3,"ambiguityFixtureRuns":1,"scenarios":len(cases),"assertions":assertions,"report":str(BASE/"native-results.json")}))
     return 0
 if __name__=="__main__": raise SystemExit(main())

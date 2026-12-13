@@ -24,7 +24,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 classes = OUT / "classes"
 classes.mkdir(exist_ok=True)
 source = ROOT / "app" / "src" / "main" / "java" / "io" / "github" / "dian_sen" / "bandspoof"
-names = ["ModelPolicy", "JsBundlePatcher", "DownloadOnlyJsPatcher", "DialCachePatcher", "DecryptedJsPatcher", "DownloadRequestModelPatcher", "RequestCallsitePatcher", "DialCatalogPatcher", "CatalogReadTrace", "BundleFilePatcher", "AssetBundlePath", "AdaptiveCapabilityProfile"]
+names = ["ModelPolicy", "JsBundlePatcher", "CommonDownloadModelPatcher", "DownloadOnlyJsPatcher", "DialCachePatcher", "DecryptedJsPatcher", "DownloadRequestModelPatcher", "RequestCallsitePatcher", "DialCatalogPatcher", "CatalogReadTrace", "BundleFilePatcher", "AssetBundlePath", "AdaptiveCapabilityProfile", "CommonRequestPatcher", "CommonRequestTrace"]
 compiled_production = [source / (name + ".java") for name in names]
 production = compiled_production + [source / name for name in ("CatalogHook.java", "CatalogRequestHooks.java", "ConfigContract.java", "NativeGuardContract.java", "NativeCatalogHooks.java", "NativeSignatures.java")]
 commands = []

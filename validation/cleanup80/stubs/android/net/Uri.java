@@ -1,0 +1,1 @@
+package android.net; public final class Uri { public final String value; public Uri(String value){this.value=value;} public String toString(){return value;} }

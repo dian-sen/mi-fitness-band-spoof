@@ -5,6 +5,8 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.lang.reflect.Proxy;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,7 +57,26 @@ final class ReactDownloadObserver {
         String path = (String) getString.invoke(options, "toFile");
         if (!paths.contains(path)) return;
         try { DiagnosticTrace.INSTANCE.fileRequest(); } catch (Throwable ignored) {}
-        param.args[1] = ObservedPromise.wrap(promise, originalPromise, result -> completed(path, result));
+        Object operation = resources.beginDownload(path, paths.extractionCandidate(path));
+        try {
+            param.args[1] = Proxy.newProxyInstance(promise.getClassLoader(), new Class<?>[] {promise},
+                    (proxy, method, args) -> {
+                boolean completion = method.getName().equals("resolve") && args != null && args.length == 1;
+                if (completion) completed(path, operation, args[0]);
+                else if (method.getName().equals("reject")) resources.failedDownload(operation);
+                try {
+                    Object returned = method.invoke(originalPromise, args);
+                    if (completion) resources.downloadDelivered(operation, true);
+                    return returned;
+                } catch (InvocationTargetException failure) {
+                    if (completion) resources.downloadDelivered(operation, false);
+                    throw failure.getCause();
+                }
+            });
+        } catch (Throwable failure) {
+            resources.failedDownload(operation);
+            // Preserve the real callback if observation cannot be installed.
+        }
     }
 
     void beforeUnlink(HookCall param) throws ReflectiveOperationException {
@@ -66,11 +87,14 @@ final class ReactDownloadObserver {
         if (promise.isInstance(param.args[1])) resolve.invoke(param.args[1], new Object[] {null});
     }
 
-    private void completed(String path, Object result) {
+    private void completed(String path, Object operation, Object result) {
         try {
             if (!readableMap.isInstance(result)
                     || !Boolean.TRUE.equals(hasKey.invoke(result, "statusCode"))
-                    || !Boolean.TRUE.equals(hasKey.invoke(result, "bytesWritten"))) return;
+                    || !Boolean.TRUE.equals(hasKey.invoke(result, "bytesWritten"))) {
+                resources.failedDownload(operation);
+                return;
+            }
             int status = (Integer) getInt.invoke(result, "statusCode");
             double bytes = (Double) getDouble.invoke(result, "bytesWritten");
             File file = new File(path);
@@ -78,9 +102,10 @@ final class ReactDownloadObserver {
                     && bytes == Math.rint(bytes) && file.length() == (long) bytes && paths.contains(path);
             try { DiagnosticTrace.INSTANCE.fileResult(status, complete); } catch (Throwable ignored) {}
             if (complete) {
-                resources.capture(file);
-            }
+                resources.completedDownload(operation, path, status, bytes);
+            } else resources.failedDownload(operation);
         } catch (Throwable failure) {
+            resources.failedDownload(operation);
             try { DiagnosticTrace.INSTANCE.failure(DiagnosticTrace.Event.FILE_RESULT, failure); } catch (Throwable ignored) {}
             CatalogHook.log("download observation failed; original completion retained: "
                     + failure.getClass().getSimpleName());

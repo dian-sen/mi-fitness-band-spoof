@@ -13,8 +13,8 @@ android {
         minSdk = 26
         // Preserve the existing runtime target; framework API 102 is a separate contract.
         targetSdk = 29
-        versionCode = 23
-        versionName = "0.7.7-adaptive"
+        versionCode = 27
+        versionName = "0.7.11-export"
     }
 
     buildFeatures {
@@ -32,6 +32,12 @@ android {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+    }
+}
+
+tasks.withType<Test>().configureEach {
+    listOf("cleanup80.python", "cleanup80.statScript").forEach { key ->
+        System.getProperty(key)?.let { systemProperty(key, it) }
     }
 }
 

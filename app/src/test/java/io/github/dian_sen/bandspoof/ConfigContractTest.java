@@ -36,6 +36,10 @@ public final class ConfigContractTest {
         assertFalse(ConfigContract.catalogProbeEnabled("3.59.2", 359002));
         assertTrue(ConfigContract.catalogProbeEnabled("3.59.1", 359002));
         assertTrue(ConfigContract.catalogProbeEnabled("3.61.0", 361000));
+        assertTrue(ConfigContract.catalogProbeEnabled("3.62.0", 362000));
+        assertNull(ConfigContract.knownWireProfile("3.62.0", 362000));
+        assertEquals("vxu", ConfigContract.WireProfile.V362.packetClass);
+        assertEquals("M", ConfigContract.WireProfile.V362.parser);
         assertTrue(ConfigContract.catalogProbeEnabled("future", 999999));
         assertTrue(ConfigContract.catalogProbeEnabled(null, 0));
     }

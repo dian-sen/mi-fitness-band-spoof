@@ -1,0 +1,1 @@
+package android.content; public final class ContentUris { public static android.net.Uri withAppendedId(android.net.Uri uri,long id){return new android.net.Uri(uri.value+"/"+id);} }

@@ -23,9 +23,7 @@ all_outputs=[]
 for label,tree in [('baseline',a.baseline.resolve()),('adaptive',ROOT)]:
  source=tree/'app/src/main/java/io/github/dian_sen/bandspoof'
  classes=OUT/label/'classes';classes.mkdir(parents=True,exist_ok=True)
- extra=[]
- if label=='adaptive':
-  extra=[source/(name+'.java') for name in ['AdaptiveCapabilityProfile'] if (source/(name+'.java')).is_file()]
+ extra=[source/(name+'.java') for name in ['AdaptiveCapabilityProfile','CommonRequestPatcher','CommonRequestTrace','CommonDownloadModelPatcher'] if (source/(name+'.java')).is_file()]
  run([a.java_home/'bin'/('javac'+exe),'-encoding','UTF-8','-d',classes,*[source/(name+'.java') for name in names],*extra,BASE/'LegacyOutput77.java',BASE/'catalog75/CatalogFixture75.java',*sorted((BASE/'catalog75/stubs').rglob('*.java'))])
  stdout=run([a.java_home/'bin'/('java'+exe),'-cp',classes,'io.github.dian_sen.bandspoof.LegacyOutput77',OUT/label/'outputs',*[x.resolve() for x in a.fixtures]])
  rows=[line for line in stdout.splitlines() if line.startswith('RESULT ')]

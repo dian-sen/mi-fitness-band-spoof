@@ -10,7 +10,8 @@ final class ConfigContract {
     static final String TARGET = "target_model";
 
     enum WireProfile {
-        V359("oyt", "L"), V361("cku", "M");
+        // Inspected complete DEX shapes; target version metadata does not select these.
+        V359("oyt", "L"), V361("cku", "M"), V362("vxu", "M");
 
         final String packetClass;
         final String parser;

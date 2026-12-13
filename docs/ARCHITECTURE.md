@@ -1,12 +1,12 @@
 # 实现架构
 
-当前说明对应 0.7.7-adaptive / versionCode 23；构建和回归结果单列于 [VERIFICATION-0.7.7.md](../VERIFICATION-0.7.7.md)及[验证说明](VALIDATION.md)。0.7.6 已发布并获 LSPosed 官网收录，0.7.7 发布流程已获用户授权；实际状态以[发布记录](PUBLISHING.md)链接的 GitHub 与既有 LSPosed 分发 Release 页面为准。
+当前说明对应 0.7.11-export /27，基于 0.7.10 的已审 COMMON 及原生保护合同。本轮只调整本地导出、恢复与清理事件关联；不改变机型选择、授权或原始响应。实际验证见 [0.7.11 记录](../VERIFICATION-0.7.11.md)，历史日志见 [LOG-DIAGNOSIS80.md](../LOG-DIAGNOSIS80.md)。
 
 ## 初始化与共同安全前提
 
 CatalogHook 在 com.mi.health 主进程读取一次原子远程配置；enabled/source_model/target_model 必须来自完整合法的同一映射，不使用本地草稿补缺。永久模块身份为 io.github.dian_sen.bandspoof，依赖 Modern API 102 与官方远程配置。版本名/码用于已知基线和诊断，不再作为全局启停开关。
 
-NativeSignatures 按完整 Java 契约核验返回类型、参数类型、静态/实例形态、可 Hook 的实现及必要字段/回调。NativeGuardContract 探测实际完整协议契约；必须恰好一个候选匹配且未发生无法排除歧义的探测错误。缺失、不完整或多个候选均拒绝，不按版本号猜测 protobuf parser。
+NativeSignatures 按完整 Java 契约核验返回类型、参数类型、静态/实例形态、可 Hook 的实现及必要字段/回调。NativeGuardContract 探测实际完整协议契约；必须恰好一个候选匹配且未发生无法排除歧义的探测错误。缺失、不完整或多个候选均拒绝，不按版本号猜测 protobuf parser。3.62.0 的 DeviceContactImpl.call 使用新 vxu/M packet，旧 oyt/L、cku/M 的类名存在也不能代表旧合同成立；新候选已按完整且唯一的合同核验，不能放宽 18 项保护或版本判断。
 
 DownloadOnlyGuard 在事务中注册全部 18 项保护并提交后才置为 active；注册失败或数量不符时回滚未提交 Hook 并清理资源。只有这一共同安全前提满足后才启用伪装。保护覆盖准备/安装、设备传输、原始 protobuf、Huami 本地/IPC、窄范围下载观察/清理及编辑器上下文，不全局封禁 BLE、字体或其他业务。可选能力的独立降级不能绕过 18 项保护。
 
@@ -30,7 +30,7 @@ DownloadOnlyGuard 在事务中注册全部 18 项保护并提交后才置为 act
 
 AdaptiveCapabilityProfile 先保留各能力的已知全文 SHA 旧方案。未知 SHA 则必须通过整份脚本的顶层有效 Metro 注册集合、全局模块 ID 唯一性、canonical 且不超过 9007199254740991 的数值 ID/依赖，以及已审阅外层 runtime envelope 指纹；未知外层、隐藏/重复注册或不能确定的语法继续原 loader。在此基础上，相关完整注册（factory、模块 ID、依赖向量）的长度和 SHA 必须逐字节匹配，再验证精确锚点、次数和原子修改组。生产入口没有短锚点回退，不猜测新压缩器。
 
-新增未知 SHA 模板来自三份 COMMON 与四份 DIAL，但各自能力不同，见[逐模板覆盖](COMPATIBILITY.md#当前脚本模板的实际覆盖)。3.59.1 COMMON 没有重新审阅完整 fixture，仅保留 LEGACY_COMMON 精确全文 SHA 的旧目录路径，不属于七份矩阵或新增未知 SHA 模板。不能从“允许检测 unknown”推导任意未来版本兼容。
+继承自 0.7.7 的未知 SHA 模板来自三份 COMMON 与四份 DIAL，但各自能力不同，见[逐模板覆盖](COMPATIBILITY.md#当前脚本模板的实际覆盖)。3.59.1 COMMON 没有重新审阅完整 fixture，仅保留 LEGACY_COMMON 精确全文 SHA 的旧目录路径，不属于七份矩阵或新增未知 SHA 模板。不能从“允许检测 unknown”推导任意未来版本兼容。本轮 3.62.0 DIAL 与既有已审阅在线原文逐字节相同；不同的 COMMON 已按精确结构计划 common362-axios1243-v1 独立核验外层 envelope、Axios/bind/encryption 完整合同与实际输出。DIAL 同字节不作为 COMMON 兼容依据；离线/设备验证边界见本版核验记录。
 
 BundleFilePatcher 对跨机型 DIAL 先整体完成 DownloadOnlyJsPatcher 与 DialCachePatcher；任一失败都不重定向 loader，不能只留下其中一半。同机型 DIAL 可只应用下载保护并独立添加观察器；同机型 COMMON 不改目录参数，可仅添加通过契约与接收器就绪检查的观察器。随后可选的请求 model、请求观察、解密观察和 DIAL 目录扩展分别核验，失败保留已保护字节。最终无有效变换则继续原 loader，不写无变化副本。
 

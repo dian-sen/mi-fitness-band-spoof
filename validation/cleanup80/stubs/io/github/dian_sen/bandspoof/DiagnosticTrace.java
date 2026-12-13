@@ -1,0 +1,1 @@
+package io.github.dian_sen.bandspoof; final class DiagnosticTrace { static final DiagnosticTrace INSTANCE=new DiagnosticTrace(); enum Event {FILE_RESULT} void fileRequest(){} void fileResult(int status,boolean complete){} void failure(Event e,Throwable x){} }
