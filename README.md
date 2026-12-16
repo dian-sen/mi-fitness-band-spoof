@@ -8,7 +8,7 @@
 
 [已发布版本 APK 与完整源码](https://github.com/dian-sen/mi-fitness-band-spoof/releases/latest) · [项目仓库](https://github.com/dian-sen/mi-fitness-band-spoof) · [反馈问题](https://github.com/dian-sen/mi-fitness-band-spoof/issues)
 
-上述 Release 链接指向已发布历史版本；本次 /27 只推送源码，不创建 tag 或 Release。既有 LSPosed 收录继续沿用，无需重新申请。旧版诊断、验证和发布文档保留各自版本的历史语境。
+0.7.11 /27 已通过[项目 Release](https://github.com/dian-sen/mi-fitness-band-spoof/releases/tag/27-0.7.11-export)和现有[LSPosed 分发 Release](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof/releases/tag/27-0.7.11-export)公开。项目 Release 提供完整源码、验证和校验附件；分发 Release 提供同一签名 APK 与 `SHA256SUMS.txt`。官方目录页面最近仍显示 0.7.7，目录同步独立于仓库发布。
 
 ## 导出与恢复
 

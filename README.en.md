@@ -6,7 +6,7 @@
 
 [Published releases](https://github.com/dian-sen/mi-fitness-band-spoof/releases/latest) · [Repository](https://github.com/dian-sen/mi-fitness-band-spoof) · [Issues](https://github.com/dian-sen/mi-fitness-band-spoof/issues)
 
-Those release links and the existing LSPosed listing describe historical publications, not a publication of /27. The permanent package is `io.github.dian_sen.bandspoof`.
+Version /27 is published in the [project Release](https://github.com/dian-sen/mi-fitness-band-spoof/releases/tag/27-0.7.11-export) and the existing [LSPosed distribution](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof/releases/tag/27-0.7.11-export). The project Release carries the source and verification assets; the distribution carries the same signed APK and checksum file. At the last check, the official module index still showed 0.7.7; index synchronization is separate from repository publication. The permanent package is `io.github.dian_sen.bandspoof`.
 
 ## Model synchronization and historical evidence from 0.7.10
 

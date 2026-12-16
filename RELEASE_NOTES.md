@@ -1,6 +1,6 @@
 # 0.7.11-export
 
-VersionCode **27**, package `io.github.dian_sen.bandspoof`. This is a source update with a locally delivered signed APK, not a new GitHub Release or tag. The original certificate and all 18 installation guards are retained.
+VersionCode **27**, package `io.github.dian_sen.bandspoof`. The signed APK and source update are published as the [project Release](https://github.com/dian-sen/mi-fitness-band-spoof/releases/tag/27-0.7.11-export) and the matching [LSPosed distribution Release](https://github.com/Xposed-Modules-Repo/io.github.dian_sen.bandspoof/releases/tag/27-0.7.11-export). The original certificate and all 18 installation guards are retained.
 
 ## Export reliability
 

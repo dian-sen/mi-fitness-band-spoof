@@ -1,6 +1,6 @@
 # 中文资料入口
 
-当前本地交付为 **0.7.11-export / versionCode 27**，**未发布**，永久包名为 `io.github.dian_sen.bandspoof`。本轮修复成功下载后的可靠导出、失败恢复与本次文件精确清理，不特判 band11，也不改变真实身份或授权逻辑。构建、295 项 JVM 单测与签名 APK 检查 PASS；没有新增真机验证，不承诺 `-8` 已解决。
+当前公开版本为 **0.7.11-export / versionCode 27**，永久包名为 `io.github.dian_sen.bandspoof`。本轮修复成功下载后的可靠导出、失败恢复与本次文件精确清理，不特判 band11，也不改变真实身份或授权逻辑。项目 Release 和 LSPosed 分发 Release 已发布；构建、295 项 JVM 单测与签名 APK 检查 PASS；没有新增真机验证，不承诺 `-8` 已解决。
 
 ## 导出与恢复
 
@@ -17,7 +17,7 @@
 
 仍需 Modern libxposed API 102 和远程配置，作用域为 `com.mi.health` 主进程。来源选择真实机型，目标选择商店机型；同型为仅下载模式。保存远程配置成功后强制停止并重开目标应用。未知或不完整原生签名/脚本能力继续 fail closed，不因陌生版本字符串全局禁用，也不自动支持陌生脚本。
 
-0.7.6 起沿用永久包名；同包升级须证书兼容，旧包名独立安装与设置隔离见[迁移说明](<docs/OWNER-PACKAGE-MIGRATION.md>)。既有 LSPosed 收录继续沿用；历史发布记录不表示本次 /27 已发布。
+0.7.6 起沿用永久包名；同包升级须证书兼容，旧包名独立安装与设置隔离见[迁移说明](<docs/OWNER-PACKAGE-MIGRATION.md>)。本次 /27 已同步到项目与 LSPosed 分发 Release；官方目录最近仍显示 0.7.7，目录同步独立于仓库发布。
 
 - [主说明](<README.md>) · [English](<README.en.md>)
 - [0.7.11 真机复测](VERIFICATION-0.7.11.md#附录真机核对要点) · [0.7.10 历史诊断](LOG-DIAGNOSIS80.md)
